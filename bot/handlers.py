@@ -693,6 +693,15 @@ async def callback_router(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
                 await model_store.promote_candidate_in_db(promotion_kind='forced_manual', promotion_context=force_context)
             except Exception:
                 log.exception("ml_promote_anyway: failed to persist promotion to DB (disk promote succeeded)")
+            promoted_meta = model_store.load_metadata("current") or {}
+            promoted_thresholds = promoted_meta.get("thresholds") or {}
+            try:
+                up_threshold = float(promoted_thresholds.get("up", promoted_meta.get("threshold")))
+                await queries.set_ml_threshold(up_threshold)
+                down_threshold = float(promoted_thresholds.get("down", promoted_meta.get("down_threshold", round(1.0 - up_threshold, 4))))
+                await queries.set_ml_down_threshold(down_threshold)
+            except Exception:
+                log.exception("ml_promote_anyway: failed to sync promoted thresholds to DB")
             # Inject the newly promoted model into the strategy before requesting reload
             try:
                 promoted = await model_store.load_model_from_db("current")
@@ -1280,6 +1289,15 @@ async def cmd_promote_model(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         return
     except Exception:
         log.exception("cmd_promote_model: failed to persist promotion to DB (disk promote succeeded)")
+    promoted_meta = model_store.load_metadata("current") or {}
+    promoted_thresholds = promoted_meta.get("thresholds") or {}
+    try:
+        up_threshold = float(promoted_thresholds.get("up", promoted_meta.get("threshold")))
+        await queries.set_ml_threshold(up_threshold)
+        down_threshold = float(promoted_thresholds.get("down", promoted_meta.get("down_threshold", round(1.0 - up_threshold, 4))))
+        await queries.set_ml_down_threshold(down_threshold)
+    except Exception:
+        log.exception("cmd_promote_model: failed to sync promoted thresholds to DB")
     # Inject the newly promoted model into the strategy before requesting reload,
     # so _load_model() picks it up from memory rather than falling back to disk
     # (disk is ephemeral on Railway and may not have the model after a redeploy).
@@ -1380,12 +1398,9 @@ async def _retrain_background(application, chat_id) -> None:
         report_path = report_info.get("path")
         report_sent = False
 
-        # Persist up/down thresholds to DB
-        try:
-            await queries.set_ml_threshold(threshold)
-            await queries.set_ml_down_threshold(down_threshold)
-        except Exception as thr_exc:
-            log.warning("Retrain: failed to persist thresholds to DB: %s", thr_exc)
+        # Do not switch live thresholds on candidate retrain alone.
+        # Runtime now prefers current model metadata, and DB thresholds are only
+        # synced when a candidate is actually promoted to current.
 
         # Persist trained candidate model to DB
         try:

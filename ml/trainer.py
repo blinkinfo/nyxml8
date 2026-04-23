@@ -1219,27 +1219,6 @@ def train(df_features: pd.DataFrame, slot: str = 'candidate') -> dict:
         model_selection=model_selection,
     )
     model_store.save_model(model, slot, metadata)
-    if slot == 'candidate' and model_store.has_model('current'):
-        decision = deployment_summary['final_decision']
-        current_meta = model_store.load_metadata('current') or {}
-        normalized_current = model_store.normalize_metadata(
-            'current',
-            current_meta,
-            review_context={
-                'reviewed_at': model_store._now_utc_iso(),
-                'review_state': 'retained_current_after_candidate_review',
-                'promoted_to_current': False,
-                'reviewed_candidate_train_date': candidate_created_at,
-                'decision': deepcopy(decision),
-                'source_slot': 'candidate',
-                'decision_origin': 'policy_clean',
-                'forced_promotion': False,
-                'policy_decision_snapshot': deepcopy(decision),
-                'operator_action': 'candidate_review_no_promotion',
-                'promoted_via': 'trainer_candidate_evaluation',
-            },
-        )
-        model_store.patch_metadata('current', normalized_current)
     return {
         'model': model,
         'slot': slot,

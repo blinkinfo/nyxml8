@@ -147,14 +147,28 @@ class MLStrategy(BaseStrategy):
             else:
                 log.info("MLStrategy: model loaded successfully")
 
-    async def _get_threshold(self) -> float:
-        """Read UP threshold from ml_config table, fall back to cfg default."""
+    def _get_runtime_metadata(self) -> dict[str, Any]:
+        try:
+            return model_store.load_metadata(self._model_slot) or {}
+        except Exception:
+            return {}
+
+    async def _get_threshold(self, meta: dict[str, Any] | None = None) -> float:
+        """Read UP threshold from current model metadata, then DB overrides, then defaults."""
+        meta = meta or self._get_runtime_metadata()
+        thresholds = meta.get("thresholds") or {}
+        for candidate in (thresholds.get("up"), meta.get("threshold")):
+            if candidate is not None:
+                try:
+                    return float(candidate)
+                except Exception:
+                    pass
         try:
             val = await queries.get_ml_threshold()
-            return val
+            if val is not None:
+                return float(val)
         except Exception:
             pass
-        # Legacy fallback: check settings table
         try:
             val = await queries.get_setting("ml_threshold")
             if val is not None:
@@ -163,36 +177,35 @@ class MLStrategy(BaseStrategy):
             pass
         return cfg.ML_DEFAULT_THRESHOLD
 
-    async def _get_down_threshold(self, up_threshold: float) -> float:
-        """Read DOWN threshold from ml_config table.
-
-        Falls back to the symmetric complement (1 - up_threshold) so the
-        system is fully backwards-compatible with models trained before
-        down_threshold was stored explicitly.
-        """
+    async def _get_down_threshold(self, up_threshold: float, meta: dict[str, Any] | None = None) -> float:
+        """Read DOWN threshold from current model metadata, then DB overrides, then fallback."""
+        meta = meta or self._get_runtime_metadata()
+        thresholds = meta.get("thresholds") or {}
+        for candidate in (thresholds.get("down"), meta.get("down_threshold")):
+            if candidate is not None:
+                try:
+                    return float(candidate)
+                except Exception:
+                    pass
         try:
             val = await queries.get_ml_down_threshold()
             if val is not None:
-                return val
+                return float(val)
         except Exception:
             pass
-        # Symmetric fallback: mirror of the UP threshold around 0.5
         return round(1.0 - up_threshold, 4)
 
-    def _get_down_enabled(self) -> bool:
-        """Read down_enabled flag from current model metadata.
-
-        Returns False if metadata is missing or down_enabled is not set,
-        ensuring backwards-compatibility with models trained before Option B.
-        """
-        try:
-            meta = model_store.load_metadata(self._model_slot)
-            if meta is not None:
-                if meta.get("down_override", False):
-                    return True
-                return bool(meta.get("down_enabled", False))
-        except Exception:
-            pass
+    def _get_down_enabled(self, meta: dict[str, Any] | None = None) -> bool:
+        """Read DOWN enablement from canonical rollout metadata with legacy fallbacks."""
+        meta = meta or self._get_runtime_metadata()
+        if meta.get("down_override", False):
+            return True
+        decision = ((meta.get("deployment_gate") or {}).get("final_decision") or {})
+        live_side_enabled = decision.get("live_side_enabled") or meta.get("live_side_enabled") or {}
+        if "down" in live_side_enabled:
+            return bool(live_side_enabled.get("down"))
+        if "down_enabled" in meta:
+            return bool(meta.get("down_enabled"))
         return False
 
     async def check_signal(self) -> dict[str, Any] | None:
@@ -404,8 +417,9 @@ class MLStrategy(BaseStrategy):
 
             # Model inference — P(UP) as a single float in [0, 1]
             prob = float(self._model.predict(feature_row)[0])
-            up_threshold   = await self._get_threshold()
-            down_threshold = await self._get_down_threshold(up_threshold)
+            runtime_meta = self._get_runtime_metadata()
+            up_threshold   = await self._get_threshold(runtime_meta)
+            down_threshold = await self._get_down_threshold(up_threshold, runtime_meta)
 
             # P(DOWN) = 1 - P(UP)
             prob_down = round(1.0 - prob, 6)
@@ -416,7 +430,7 @@ class MLStrategy(BaseStrategy):
             # validated (down_enabled=True in metadata). If the model was trained
             # before Option B or failed the DOWN sweep, down_enabled=False and
             # no DOWN trade ever fires regardless of prob_down.
-            down_enabled = self._get_down_enabled()
+            down_enabled = self._get_down_enabled(runtime_meta)
 
             # ------------------------------------------------------------------
             # Regime gate -- covariate shift guard (Blueprint Option 1).
