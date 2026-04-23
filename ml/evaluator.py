@@ -1,4 +1,4 @@
-"""Model evaluator — full hold-out test evaluation with metrics table."""
+"""Model evaluator helpers for strict next-candle binary evaluation."""
 
 from __future__ import annotations
 

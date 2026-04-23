@@ -149,10 +149,15 @@ def test_live_features_match_training_for_latest_closed_5m_row():
 
     train_feat = build_features(df5, funding)
     expected = train_feat[FEATURE_COLS].iloc[-1].to_numpy()
+    assert train_feat['timestamp'].iloc[-1] == df5['timestamp'].iloc[-2]
+    live_funding_records = deque(
+        funding.tail(24).to_dict('records'),
+        maxlen=24,
+    )
     live_row, nan_features = build_live_features(
         df5.copy(),
         float(funding['funding_rate'].iloc[-1]),
-        deque(funding['funding_rate'].tail(24).tolist(), maxlen=24),
+        live_funding_records,
     )
 
     assert live_row is not None, f"build_live_features returned None; nan_features={nan_features}"
@@ -300,10 +305,11 @@ def test_body_vs_range5_parity():
     L_ref = df5['low'].values
     C_ref = df5['close'].values
     O_ref = df5['open'].values
-    _n5_high_ref = H_ref[max(0, len(H_ref)-6):-1]
-    _n5_low_ref = L_ref[max(0, len(L_ref)-6):-1]
+    signal_idx = len(df5) - 2
+    _n5_high_ref = H_ref[max(0, signal_idx-5):signal_idx]
+    _n5_low_ref = L_ref[max(0, signal_idx-5):signal_idx]
     _5bar_range_ref = max(float(np.max(_n5_high_ref)) - float(np.min(_n5_low_ref)), 1e-9)
-    _body_n1_abs_ref = abs(float(C_ref[-2]) - float(O_ref[-2]))
+    _body_n1_abs_ref = abs(float(C_ref[signal_idx-1]) - float(O_ref[signal_idx-1]))
     ref = _body_n1_abs_ref / _5bar_range_ref
     np.testing.assert_allclose(live_val, ref, atol=1e-9)
     assert train_val >= 0
@@ -326,10 +332,11 @@ def test_range_expansion_parity():
 
     H_ref = df5['high'].values
     L_ref = df5['low'].values
-    _n5_hi_ref = H_ref[max(0, len(H_ref)-6):-1]
-    _n5_lo_ref = L_ref[max(0, len(L_ref)-6):-1]
-    _pr_hi_ref = H_ref[max(0, len(H_ref)-11):-6]
-    _pr_lo_ref = L_ref[max(0, len(L_ref)-11):-6]
+    signal_idx = len(df5) - 2
+    _n5_hi_ref = H_ref[max(0, signal_idx-5):signal_idx]
+    _n5_lo_ref = L_ref[max(0, signal_idx-5):signal_idx]
+    _pr_hi_ref = H_ref[max(0, signal_idx-10):max(0, signal_idx-5)]
+    _pr_lo_ref = L_ref[max(0, signal_idx-10):max(0, signal_idx-5)]
     cur_rng = max(float(np.max(_n5_hi_ref) - np.min(_n5_lo_ref)), 1e-9)
     pri_rng = max(float(np.max(_pr_hi_ref) - np.min(_pr_lo_ref)), 1e-9)
     ref = cur_rng / pri_rng
@@ -350,14 +357,15 @@ def test_vwap_dist_20_parity():
     np.testing.assert_allclose(live_val, train_val, atol=1e-9)
     assert np.isfinite(train_val)
 
+    signal_idx = len(df5) - 2
     atr5_ref = compute_atr14(df5)
-    atr_n1_ref = float(atr5_ref.iloc[-2])
+    atr_n1_ref = float(atr5_ref.iloc[signal_idx-1])
     cv_ref = (df5['close'] * df5['volume']).values
     v_ref = df5['volume'].values
-    _cv_win_ref = cv_ref[max(0, len(cv_ref)-21):-1]
-    _v_win_ref = v_ref[max(0, len(v_ref)-21):-1]
+    _cv_win_ref = cv_ref[max(0, signal_idx-20):signal_idx]
+    _v_win_ref = v_ref[max(0, signal_idx-20):signal_idx]
     vwap20_ref = float(np.sum(_cv_win_ref)) / max(float(np.sum(_v_win_ref)), 1e-9)
-    close_n1_ref = float(df5['close'].iloc[-2])
+    close_n1_ref = float(df5['close'].iloc[signal_idx-1])
     ref = (close_n1_ref - vwap20_ref) / max(atr_n1_ref, 1e-9)
     np.testing.assert_allclose(live_val, ref, atol=1e-9)
 
@@ -403,3 +411,63 @@ def test_cvd_delta_norm_parity():
     assert np.isfinite(train_val)
     assert np.isfinite(live_val)
     np.testing.assert_allclose(live_val, train_val, atol=1e-9)
+
+
+def test_build_features_targets_signal_candle_n_and_drops_doji_n_plus_1():
+    from ml.features import build_features
+
+    ts = pd.date_range('2026-01-01', periods=400, freq='5min', tz='UTC')
+    base = np.arange(400, dtype=float)
+    df5 = pd.DataFrame({
+        'timestamp': ts,
+        'open': 100.0 + base,
+        'high': 101.5 + base,
+        'low': 99.5 + base,
+        'close': 100.8 + base,
+        'volume': 50.0 + base,
+    })
+    df5.loc[320, ['open', 'close']] = [420.0, 421.0]
+    df5.loc[321, ['open', 'close']] = [500.0, 500.0]
+    df5.loc[322, ['open', 'close']] = [422.0, 421.0]
+    funding_ts = pd.date_range(ts.min() - pd.Timedelta('24h'), ts.max() + pd.Timedelta('8h'), freq='8h', tz='UTC')
+    funding = pd.DataFrame({'timestamp': funding_ts, 'funding_rate': np.linspace(-0.0002, 0.0002, len(funding_ts))})
+
+    feat = build_features(df5, funding)
+
+    assert ts[320] not in set(feat['timestamp'])
+    assert ts[321] in set(feat['timestamp'])
+    row_321 = feat.loc[feat['timestamp'] == ts[321]].iloc[0]
+    assert row_321['target'] == 0
+
+
+def test_build_live_features_excludes_current_candle_n_and_matches_signal_row():
+    from collections import deque
+    from ml.features import build_features, build_live_features
+
+    rng = np.random.default_rng(123)
+    n5 = 450
+    ts_5m = pd.date_range('2026-02-01', periods=n5, freq='5min', tz='UTC')
+    close = 50000 + np.cumsum(rng.normal(0, 20, n5))
+    open_ = close + rng.normal(0, 5, n5)
+    high = np.maximum(open_, close) + rng.uniform(0, 8, n5)
+    low = np.minimum(open_, close) - rng.uniform(0, 8, n5)
+    vol = rng.uniform(50, 200, n5)
+    df5 = pd.DataFrame({'timestamp': ts_5m, 'open': open_, 'high': high, 'low': low, 'close': close, 'volume': vol})
+    funding_ts = pd.date_range(ts_5m.min() - pd.Timedelta('16h'), ts_5m.max() + pd.Timedelta('8h'), freq='8h', tz='UTC')
+    funding = pd.DataFrame({'timestamp': funding_ts, 'funding_rate': rng.normal(0, 0.0001, len(funding_ts))})
+
+    train_feat = build_features(df5, funding)
+    expected = train_feat.loc[train_feat['timestamp'] == df5['timestamp'].iloc[-2], FEATURE_COLS].iloc[0].to_numpy()
+    live_funding_records = deque(
+        funding.tail(24).to_dict('records'),
+        maxlen=24,
+    )
+    live_row, nan_features = build_live_features(
+        df5.copy(),
+        float(funding['funding_rate'].iloc[-1]),
+        live_funding_records,
+    )
+
+    assert live_row is not None
+    assert nan_features == []
+    np.testing.assert_allclose(live_row[0], expected, rtol=0.0, atol=1e-12)

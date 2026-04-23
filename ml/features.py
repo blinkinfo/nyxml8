@@ -1,11 +1,17 @@
-"""Feature engineering for LightGBM ML strategy — BLUEPRINT sections 4, 5, 6.
+"""Feature engineering for the BTCUSDT 5m next-candle binary pipeline.
 
-ZERO lookahead bias: all features use shift(k>=1). Target uses shift(-1) (future,
-only for training labels — never used as a feature).
+Dataset contract
+----------------
+Each returned row is indexed by signal candle N, the candle that is still forming
+when the signal is generated. Every feature for row N is computed strictly from
+data through candle N-1. Candle N itself is excluded from feature construction.
+The label for row N is the direction of candle N+1, and rows whose N+1 candle is
+a doji are dropped.
 
-Target semantics: 1 if the NEXT candle closes at or above its own open
-(close[i+1] >= open[i+1]), matching Polymarket's settlement logic
-(resolver.py: winner = "Up" if close_price >= open_price else "Down").
+Target semantics
+----------------
+Target = 1 when candle N+1 closes above its own open, and 0 when candle N+1
+closes below its own open. Doji candle N+1 rows are excluded entirely.
 
 36 features total: candle shape (7), volume (2), funding (2), OHLCV pressure (5),
 time-of-day cyclical (4), volatility regime (2), momentum (4: rsi14,
@@ -109,16 +115,11 @@ def build_features(
     funding: pd.DataFrame,
     cvd: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
-    """Build 36 features per BLUEPRINT sections 4-6. Returns df with FEATURE_COLS + 'target'.
+    """Build the canonical training dataset.
 
-    Args:
-        df5:     5m OHLCV candles from MEXC spot.
-        funding: Funding rate history from MEXC futures.
-        cvd:     Gate.io 5m taker volume DataFrame with columns:
-                 timestamp, long_taker_size, short_taker_size, open_interest.
-                 Used to compute 7 CVD/OI features.
-                 If None or empty, cvd_ratio defaults to 0.5, cvd_delta_norm to 0.0,
-                 and all 5 accumulation/OI features default to 0.0.
+    Returned rows are keyed by signal candle N. Features use only data through
+    N-1, the target is the direction of N+1, and rows with doji N+1 candles are
+    removed.
     """
 
     df5 = df5.copy().reset_index(drop=True)
@@ -348,11 +349,19 @@ def build_features(
         df5["cvd_divergence"] = 0.0
         df5["oi_change_5bar"] = 0.0
 
-    df5["target"] = (df5["close"].shift(-1) >= df5["open"].shift(-1)).astype(int)
+    next_open = df5["open"].shift(-1)
+    next_close = df5["close"].shift(-1)
+    next_body = next_close - next_open
+    df5["target"] = np.where(next_body > 0, 1.0, np.where(next_body < 0, 0.0, np.nan))
 
     all_cols = FEATURE_COLS + ["target"]
-    df_out = df5[["timestamp"] + all_cols].dropna(subset=all_cols)
-    log.info("build_features: %d rows after dropna (started with %d)", len(df_out), len(df5))
+    df_out = df5[["timestamp"] + all_cols].dropna(subset=all_cols).copy()
+    df_out["target"] = df_out["target"].astype(int)
+    log.info(
+        "build_features: %d rows after strict N-1 feature / N+1 target filtering (started with %d)",
+        len(df_out),
+        len(df5),
+    )
     return df_out.reset_index(drop=True)
 
 
@@ -400,7 +409,8 @@ def _build_live_funding_frame(
         return funding_df
 
     if bare_rates:
-        last_ts = pd.Timestamp(df5_live["timestamp"].iloc[-1])
+        anchor_idx = -2 if len(df5_live) >= 2 else -1
+        last_ts = pd.Timestamp(df5_live["timestamp"].iloc[anchor_idx])
         if last_ts.tzinfo is None:
             last_ts = last_ts.tz_localize("UTC")
         else:
@@ -411,7 +421,8 @@ def _build_live_funding_frame(
         return pd.DataFrame({"timestamp": timestamps, "funding_rate": bare_rates})
 
     if funding_rate_float is not None and pd.notna(funding_rate_float):
-        last_ts = pd.Timestamp(df5_live["timestamp"].iloc[-1])
+        anchor_idx = -2 if len(df5_live) >= 2 else -1
+        last_ts = pd.Timestamp(df5_live["timestamp"].iloc[anchor_idx])
         if last_ts.tzinfo is None:
             last_ts = last_ts.tz_localize("UTC")
         else:
@@ -429,7 +440,12 @@ def build_live_features(
     funding_records: deque,
     cvd_live: pd.DataFrame | None = None,
 ) -> "tuple[np.ndarray, list[str]] | tuple[None, list[str]]":
-    """Build the live feature row via the canonical historical feature pipeline."""
+    """Build the live feature row for the current signal candle N.
+
+    The incoming live frame may include the still-forming candle N. That row is
+    explicitly excluded before feature selection so the returned feature vector is
+    aligned to signal candle N and uses only candles through N-1.
+    """
     ok, validation_error = _validate_live_inputs(df5_live)
     if not ok:
         log.warning("build_live_features: %s", validation_error)
@@ -463,6 +479,12 @@ def build_live_features(
         feat_df = build_features(df5, funding_df, cvd_df)
         if feat_df.empty:
             log.warning("build_live_features: canonical build_features() returned no usable rows")
+            return None, []
+
+        signal_ts = df5["timestamp"].iloc[-1]
+        feat_df = feat_df[feat_df["timestamp"] < signal_ts].reset_index(drop=True)
+        if feat_df.empty:
+            log.warning("build_live_features: no canonical feature row remained after excluding the current candle")
             return None, []
 
         latest = feat_df.iloc[-1]

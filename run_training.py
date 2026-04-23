@@ -17,12 +17,14 @@ assert list(df_feat[feat_eng.FEATURE_COLS].columns) == feat_eng.FEATURE_COLS, f'
 print('Feature order OK')
 
 print('Training model...')
-result = trainer.train(df_feat, slot='current')
-print(f'Val WR: {result["val_wr"]:.4f}, threshold: {result["threshold"]:.3f}')
-print(f'Test WR: {result["test_metrics"]["wr"]:.4f}, trades: {result["test_metrics"]["trades"]}')
-print(f'Trades/day: {result["test_metrics"]["trades_per_day"]:.1f}')
-print(f'Sample count: {result["test_metrics"]}')
-print(f'Model saved: {model_store.has_model("current")}')
+result = trainer.train(df_feat, slot='candidate')
+print(f'Val WR: {result["val_wr"]:.4f}, up_threshold: {result["threshold"]:.3f}, down_threshold: {result["down_threshold"]:.3f}')
+print(f'UP test WR: {result["test_metrics"]["wr"]:.4f}, trades: {result["test_metrics"]["trades"]}, ev/day: {result["test_metrics"]["ev_per_day"]:+.4f}')
+print(f'DOWN test WR: {result["down_test_metrics"]["wr"]:.4f}, trades: {result["down_test_metrics"]["trades"]}, ev/day: {result["down_test_metrics"]["ev_per_day"]:+.4f}')
+print(f'Calibration: {result.get("calibration", {})}')
+print(f'WF summary: {result["wf_results"]}')
+print(f'Candidate saved: {model_store.has_model("candidate")}')
+print(f'Current exists: {model_store.has_model("current")}')
 
 model = result['model']
 fi = dict(zip(feat_eng.FEATURE_COLS, model.feature_importance(importance_type='gain')))

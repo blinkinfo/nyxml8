@@ -1,124 +1,13 @@
 {
-  "train_date": "2026-04-23T04:27:21.279410",
-  "data_start": "2025-07-31",
-  "data_end": "2026-04-23",
-  "val_risk": {
-    "max_dd_dollar": -1.15,
-    "max_dd_pct": -135.2941,
-    "max_loss_streak": 1,
-    "max_win_streak": 2,
-    "profit_factor": 1.7,
-    "sharpe": 1.4553,
-    "trades": 6
-  },
-  "test_risk": {
-    "max_dd_dollar": -2.0,
-    "max_dd_pct": -117.6471,
-    "max_loss_streak": 2,
-    "max_win_streak": 4,
-    "profit_factor": 1.9125,
-    "sharpe": 2.4782,
-    "trades": 13
-  },
-  "wf_worst_dd_dollar": -3.0462,
-  "wf_worst_dd_pct": -179.1856,
-  "wf_worst_loss_streak": 2,
-  "threshold": 0.55,
-  "threshold_source": "walk_forward_validation_median",
-  "val_wr": 0.5294117647058824,
-  "val_trades_per_day": 0.7983042556660688,
-  "test_wr": 0.6923076923076923,
-  "test_precision": 0.6923076923076923,
-  "test_trades": 13,
-  "test_trades_per_day": 0.24417922128741928,
-  "up_ev_per_day": 0.06855801213069852,
-  "down_threshold": 0.55,
-  "down_enabled": false,
-  "down_val_wr": 0.5447368421052632,
-  "down_val_tpd": 8.922224033914887,
-  "down_test_wr": 1.0,
-  "down_test_trades": 2,
-  "down_test_tpd": 0.03756603404421835,
-  "down_ev_per_day": 0.0319311289375856,
-  "payout": 0.85,
-  "wf_avg_wr": 0.5307852630544607,
-  "wf_std_wr": 0.05001003046166345,
-  "wf_min_wr": 0.45454545454545453,
-  "wf_max_wr": 0.5939849624060151,
-  "wf_folds": 5,
-  "wf_fold_results": [
-    {
-      "fold": 1,
-      "train_size": 36796,
-      "val_size": 9200,
-      "test_size": 6133,
-      "up_threshold": 0.53,
-      "down_threshold": 0.56,
-      "val_wr": 0.5694444444444444,
-      "down_val_wr": 0.5172413793103449,
-      "test_wr": 0.5109289617486339,
-      "test_trades": 366,
-      "test_trades_per_day": 17.187021033751833
-    },
-    {
-      "fold": 2,
-      "train_size": 41703,
-      "val_size": 10426,
-      "test_size": 6133,
-      "up_threshold": 0.54,
-      "down_threshold": 0.555,
-      "val_wr": 0.5828877005347594,
-      "down_val_wr": 0.6666666666666666,
-      "test_wr": 0.5939849624060151,
-      "test_trades": 133,
-      "test_trades_per_day": 6.24555682374042
-    },
-    {
-      "fold": 3,
-      "train_size": 46609,
-      "val_size": 11653,
-      "test_size": 6133,
-      "up_threshold": 0.55,
-      "down_threshold": 0.53,
-      "val_wr": 0.6153846153846154,
-      "down_val_wr": 0.5808823529411765,
-      "test_wr": 0.45454545454545453,
-      "test_trades": 11,
-      "test_trades_per_day": 0.5165498124898092
-    },
-    {
-      "fold": 4,
-      "train_size": 51516,
-      "val_size": 12879,
-      "test_size": 6133,
-      "up_threshold": 0.55,
-      "down_threshold": 0.55,
-      "val_wr": 0.6407766990291263,
-      "down_val_wr": 0.6226415094339622,
-      "test_wr": 0.5175438596491229,
-      "test_trades": 114,
-      "test_trades_per_day": 5.353334420348932
-    },
-    {
-      "fold": 5,
-      "train_size": 56422,
-      "val_size": 14106,
-      "test_size": 6133,
-      "up_threshold": 0.55,
-      "down_threshold": 0.55,
-      "val_wr": 0.6774193548387096,
-      "down_val_wr": 0.5813008130081301,
-      "test_wr": 0.5769230769230769,
-      "test_trades": 26,
-      "test_trades_per_day": 1.2209359204304582
-    }
-  ],
-  "regime_vol_p5": -1.377429223685322,
-  "regime_vol_p95": 2.3331837807796063,
-  "sample_count": 76661,
-  "train_size": 49062,
-  "val_size": 12266,
-  "test_size": 15333,
+  "train_date": "2026-04-23T06:10:19.599088",
+  "task_contract": "features_through_N_minus_1_predict_N_plus_1_doji_dropped",
+  "data_start": "2025-07-31T00:05:00+00:00",
+  "data_end": "2026-04-23T06:00:00+00:00",
+  "sample_count": 76609,
+  "train_size": 49029,
+  "val_size": 12258,
+  "test_size": 15322,
+  "best_iteration": 24,
   "feature_cols": [
     "body_ratio_n1",
     "body_ratio_n2",
@@ -157,156 +46,3941 @@
     "cvd_divergence",
     "oi_change_5bar"
   ],
-  "best_iteration": 12,
-  "blocked": false,
-  "training_feature_stats": {
-    "body_ratio_n1": {
-      "mean": -0.0034767434312025143,
-      "std": 0.7585260023526714
-    },
-    "body_ratio_n2": {
-      "mean": -0.0034878968986256993,
-      "std": 0.7585142547357282
-    },
-    "body_ratio_n3": {
-      "mean": -0.003524587895238773,
-      "std": 0.7585082065053347
-    },
-    "upper_wick_n1": {
-      "mean": 0.20848141100566034,
-      "std": 0.249598595080311
-    },
-    "upper_wick_n2": {
-      "mean": 0.20847006835388224,
-      "std": 0.2495763578508204
-    },
-    "lower_wick_n1": {
-      "mean": 0.2089273657233402,
-      "std": 0.2541106719082456
-    },
-    "lower_wick_n2": {
-      "mean": 0.20892736755883798,
-      "std": 0.2541106703994988
-    },
-    "volume_ratio_n1": {
-      "mean": 1.0549697198233559,
-      "std": 0.8427753436782114
-    },
-    "volume_ratio_n2": {
-      "mean": 1.0549425314109557,
-      "std": 0.8427603063728913
-    },
-    "funding_rate": {
-      "mean": 3.969579963475085e-05,
-      "std": 4.248751793099744e-05
-    },
-    "funding_zscore": {
-      "mean": -0.042076313838998354,
-      "std": 1.0634360728483059
-    },
-    "body_ratio": {
-      "mean": -0.0009172700295211367,
-      "std": 0.6191133320611131
-    },
-    "upper_wick_ratio": {
-      "mean": 0.22774154039776398,
-      "std": 0.23730988567297415
-    },
-    "lower_wick_ratio": {
-      "mean": 0.22714235510893535,
-      "std": 0.236553195427045
-    },
-    "vol_zscore": {
-      "mean": -0.0007612588935207359,
-      "std": 1.0582290348225176
-    },
-    "vol_trend": {
-      "mean": 1.0073961349334217,
-      "std": 0.3647791950612242
-    },
-    "hour_sin": {
-      "mean": 8.325444399343368e-05,
-      "std": 0.7071839794152543
-    },
-    "hour_cos": {
-      "mean": -0.0002454867520644762,
-      "std": 0.7070410582801133
-    },
-    "dow_sin": {
-      "mean": -0.004323969347010458,
-      "std": 0.7064414124741288
-    },
-    "dow_cos": {
-      "mean": -0.009448926460147306,
-      "std": 0.707706758545012
-    },
-    "atr_percentile_24h": {
-      "mean": 0.48461377720165333,
-      "std": 0.3175607299055422
-    },
-    "vol_regime": {
-      "mean": 0.05394529166743763,
-      "std": 1.2150587937514745
-    },
-    "rsi14": {
-      "mean": 49.90156133826727,
-      "std": 11.235671723881076
-    },
-    "candle_streak": {
-      "mean": 0.940875293503783,
-      "std": 1.3383492302681395
-    },
-    "price_in_range": {
-      "mean": 0.5054788830422894,
-      "std": 0.29754733165912794
-    },
-    "ema_cross_5m": {
-      "mean": 0.0076963214192538485,
-      "std": 0.999978535620816
-    },
-    "body_vs_range5": {
-      "mean": 0.24306618057027374,
-      "std": 0.18924009730773883
-    },
-    "range_expansion": {
-      "mean": 1.1784247538576962,
-      "std": 0.8899230411078407
-    },
-    "vwap_dist_20": {
-      "mean": 0.005394365446801974,
-      "std": 1.5348490675350976
-    },
-    "cvd_ratio": {
-      "mean": 0.49548196756036034,
-      "std": 0.13156069861700428
-    },
-    "cvd_delta_norm": {
-      "mean": 808.6849722778351,
-      "std": 41035.926675327166
-    },
-    "cvd_cumulative_5": {
-      "mean": 4027.7661317561765,
-      "std": 182769.25453810729
-    },
-    "cvd_cumulative_20": {
-      "mean": 15362.648199802134,
-      "std": 647822.7361119302
-    },
-    "cvd_trend_slope": {
-      "mean": 4.030153939315599,
-      "std": 4220.69105351788
-    },
-    "cvd_divergence": {
-      "mean": -0.19840855726584922,
-      "std": 0.9800608451927668
-    },
-    "oi_change_5bar": {
-      "mean": 4.89480608436652e-05,
-      "std": 0.006712975613795155
+  "payout": 0.89,
+  "threshold_source": "walk_forward_validation_median_side_aware",
+  "threshold": 0.72,
+  "down_threshold": 0.76,
+  "down_enabled": false,
+  "blocked": true,
+  "up_val_metrics": {
+    "threshold": 0.72,
+    "trades": 388,
+    "trades_per_day": 9.116005873715125,
+    "wr": 0.5335051546391752,
+    "precision": 0.5335051546391752,
+    "recall": 0.0339845673945165,
+    "f1": 0.06389874980706899,
+    "ev_per_trade": 0.008324742268041252,
+    "ev_per_day": 0.07588839941262862,
+    "selected_mean_probability": 0.7639845712927172,
+    "selected_base_rate": 0.5335051546391752,
+    "diagnostics": {
+      "samples": 12258,
+      "brier_score": 0.25959328800560005,
+      "log_loss": 0.7147769582188124,
+      "mean_probability": 0.5074321991114431,
+      "base_rate": 0.49689998368412464,
+      "ece": 0.07993880059770758,
+      "calibration_bins": [
+        {
+          "bin_left": 0.0,
+          "bin_right": 0.1,
+          "count": 9,
+          "avg_prob": 0.08983281614884536,
+          "observed_rate": 0.2222222222222222,
+          "gap": 0.13238940607337685
+        },
+        {
+          "bin_left": 0.1,
+          "bin_right": 0.2,
+          "count": 104,
+          "avg_prob": 0.1602835350455227,
+          "observed_rate": 0.49038461538461536,
+          "gap": 0.3301010803390927
+        },
+        {
+          "bin_left": 0.2,
+          "bin_right": 0.30000000000000004,
+          "count": 354,
+          "avg_prob": 0.25957385386143367,
+          "observed_rate": 0.4322033898305085,
+          "gap": 0.17262953596907482
+        },
+        {
+          "bin_left": 0.30000000000000004,
+          "bin_right": 0.4,
+          "count": 1336,
+          "avg_prob": 0.36050168869531174,
+          "observed_rate": 0.49101796407185627,
+          "gap": 0.13051627537654453
+        },
+        {
+          "bin_left": 0.4,
+          "bin_right": 0.5,
+          "count": 4023,
+          "avg_prob": 0.45702452302677776,
+          "observed_rate": 0.49540144171016653,
+          "gap": 0.03837691868338877
+        },
+        {
+          "bin_left": 0.5,
+          "bin_right": 0.6000000000000001,
+          "count": 4058,
+          "avg_prob": 0.5444038649854451,
+          "observed_rate": 0.4958107442089699,
+          "gap": 0.04859312077647521
+        },
+        {
+          "bin_left": 0.6000000000000001,
+          "bin_right": 0.7000000000000001,
+          "count": 1816,
+          "avg_prob": 0.6411515245721132,
+          "observed_rate": 0.513215859030837,
+          "gap": 0.12793566554127622
+        },
+        {
+          "bin_left": 0.7000000000000001,
+          "bin_right": 0.8,
+          "count": 492,
+          "avg_prob": 0.7363444035697467,
+          "observed_rate": 0.5203252032520326,
+          "gap": 0.21601920031771416
+        },
+        {
+          "bin_left": 0.8,
+          "bin_right": 0.9,
+          "count": 63,
+          "avg_prob": 0.8246184748534128,
+          "observed_rate": 0.5555555555555556,
+          "gap": 0.2690629192978572
+        },
+        {
+          "bin_left": 0.9,
+          "bin_right": 1.0,
+          "count": 3,
+          "avg_prob": 0.9141313371366556,
+          "observed_rate": 0.3333333333333333,
+          "gap": 0.5807980038033222
+        }
+      ]
     }
   },
-  "report_path": "models/reports/retrain_trade_report_current_20260423_042721.xlsx",
-  "report_trade_rows": 22,
-  "report_hourly_rows": 48,
-  "report_error": null
+  "down_val_metrics": {
+    "threshold": 0.76,
+    "trades": 207,
+    "trades_per_day": 4.863436123348017,
+    "wr": 0.5314009661835749,
+    "precision": 0.5314009661835749,
+    "recall": 0.017836873682503647,
+    "f1": 0.03451521807342328,
+    "ev_per_trade": 0.004347826086956719,
+    "ev_per_day": 0.021145374449340164,
+    "selected_mean_probability": 0.815457465515346,
+    "selected_base_rate": 0.5314009661835749,
+    "diagnostics": {
+      "samples": 12258,
+      "brier_score": 0.25959328800560005,
+      "log_loss": 0.7147769582188124,
+      "mean_probability": 0.4925678008885569,
+      "base_rate": 0.5031000163158753,
+      "ece": 0.07993880059770757,
+      "calibration_bins": [
+        {
+          "bin_left": 0.0,
+          "bin_right": 0.1,
+          "count": 3,
+          "avg_prob": 0.08586866286334442,
+          "observed_rate": 0.6666666666666666,
+          "gap": 0.5807980038033222
+        },
+        {
+          "bin_left": 0.1,
+          "bin_right": 0.2,
+          "count": 63,
+          "avg_prob": 0.17538152514658722,
+          "observed_rate": 0.4444444444444444,
+          "gap": 0.2690629192978572
+        },
+        {
+          "bin_left": 0.2,
+          "bin_right": 0.30000000000000004,
+          "count": 492,
+          "avg_prob": 0.26365559643025327,
+          "observed_rate": 0.4796747967479675,
+          "gap": 0.2160192003177142
+        },
+        {
+          "bin_left": 0.30000000000000004,
+          "bin_right": 0.4,
+          "count": 1816,
+          "avg_prob": 0.35884847542788684,
+          "observed_rate": 0.486784140969163,
+          "gap": 0.12793566554127617
+        },
+        {
+          "bin_left": 0.4,
+          "bin_right": 0.5,
+          "count": 4058,
+          "avg_prob": 0.45559613501455487,
+          "observed_rate": 0.50418925579103,
+          "gap": 0.04859312077647515
+        },
+        {
+          "bin_left": 0.5,
+          "bin_right": 0.6000000000000001,
+          "count": 4023,
+          "avg_prob": 0.5429754769732223,
+          "observed_rate": 0.5045985582898335,
+          "gap": 0.03837691868338888
+        },
+        {
+          "bin_left": 0.6000000000000001,
+          "bin_right": 0.7000000000000001,
+          "count": 1336,
+          "avg_prob": 0.6394983113046883,
+          "observed_rate": 0.5089820359281437,
+          "gap": 0.13051627537654453
+        },
+        {
+          "bin_left": 0.7000000000000001,
+          "bin_right": 0.8,
+          "count": 354,
+          "avg_prob": 0.7404261461385664,
+          "observed_rate": 0.5677966101694916,
+          "gap": 0.17262953596907482
+        },
+        {
+          "bin_left": 0.8,
+          "bin_right": 0.9,
+          "count": 104,
+          "avg_prob": 0.8397164649544775,
+          "observed_rate": 0.5096153846153846,
+          "gap": 0.3301010803390929
+        },
+        {
+          "bin_left": 0.9,
+          "bin_right": 1.0,
+          "count": 9,
+          "avg_prob": 0.9101671838511547,
+          "observed_rate": 0.7777777777777778,
+          "gap": 0.1323894060733769
+        }
+      ]
+    }
+  },
+  "test_metrics": {
+    "threshold": 0.72,
+    "trades": 565,
+    "trades_per_day": 10.620023495627203,
+    "wr": 0.5451327433628319,
+    "precision": 0.5451327433628319,
+    "recall": 0.040245655298575725,
+    "f1": 0.07495741056218058,
+    "ev_per_trade": 0.03030088495575245,
+    "ev_per_day": 0.3217961101683879,
+    "selected_mean_probability": 0.7701406249769672,
+    "selected_base_rate": 0.5451327433628319,
+    "diagnostics": {
+      "samples": 15322,
+      "brier_score": 0.25932171794421344,
+      "log_loss": 0.7143178070282394,
+      "mean_probability": 0.5052183729687653,
+      "base_rate": 0.4994778749510508,
+      "ece": 0.07415357724233636,
+      "calibration_bins": [
+        {
+          "bin_left": 0.0,
+          "bin_right": 0.1,
+          "count": 6,
+          "avg_prob": 0.08392687195565889,
+          "observed_rate": 0.3333333333333333,
+          "gap": 0.24940646137767442
+        },
+        {
+          "bin_left": 0.1,
+          "bin_right": 0.2,
+          "count": 150,
+          "avg_prob": 0.16454590775531544,
+          "observed_rate": 0.44,
+          "gap": 0.27545409224468453
+        },
+        {
+          "bin_left": 0.2,
+          "bin_right": 0.30000000000000004,
+          "count": 512,
+          "avg_prob": 0.26032615498821277,
+          "observed_rate": 0.45703125,
+          "gap": 0.19670509501178723
+        },
+        {
+          "bin_left": 0.30000000000000004,
+          "bin_right": 0.4,
+          "count": 1792,
+          "avg_prob": 0.35927536203934635,
+          "observed_rate": 0.49051339285714285,
+          "gap": 0.1312380308177965
+        },
+        {
+          "bin_left": 0.4,
+          "bin_right": 0.5,
+          "count": 5023,
+          "avg_prob": 0.4562200900929061,
+          "observed_rate": 0.48516822615966554,
+          "gap": 0.028948136066759445
+        },
+        {
+          "bin_left": 0.5,
+          "bin_right": 0.6000000000000001,
+          "count": 4858,
+          "avg_prob": 0.5447363250961632,
+          "observed_rate": 0.5014409221902018,
+          "gap": 0.043295402905961455
+        },
+        {
+          "bin_left": 0.6000000000000001,
+          "bin_right": 0.7000000000000001,
+          "count": 2195,
+          "avg_prob": 0.6418081443775497,
+          "observed_rate": 0.5343963553530752,
+          "gap": 0.10741178902447457
+        },
+        {
+          "bin_left": 0.7000000000000001,
+          "bin_right": 0.8,
+          "count": 664,
+          "avg_prob": 0.7386665698518247,
+          "observed_rate": 0.5346385542168675,
+          "gap": 0.2040280156349572
+        },
+        {
+          "bin_left": 0.8,
+          "bin_right": 0.9,
+          "count": 119,
+          "avg_prob": 0.8299979694642321,
+          "observed_rate": 0.5882352941176471,
+          "gap": 0.24176267534658502
+        },
+        {
+          "bin_left": 0.9,
+          "bin_right": 1.0,
+          "count": 3,
+          "avg_prob": 0.9087351978374066,
+          "observed_rate": 0.3333333333333333,
+          "gap": 0.5754018645040733
+        }
+      ]
+    }
+  },
+  "down_test_metrics": {
+    "threshold": 0.76,
+    "trades": 286,
+    "trades_per_day": 5.375799503981204,
+    "wr": 0.5559440559440559,
+    "precision": 0.5559440559440559,
+    "recall": 0.020732820445951233,
+    "f1": 0.03997485857950974,
+    "ev_per_trade": 0.05073426573426576,
+    "ev_per_day": 0.27273724056911647,
+    "selected_mean_probability": 0.8111656949251593,
+    "selected_base_rate": 0.5559440559440559,
+    "diagnostics": {
+      "samples": 15322,
+      "brier_score": 0.2593217179442135,
+      "log_loss": 0.7143178070282394,
+      "mean_probability": 0.4947816270312347,
+      "base_rate": 0.5005221250489492,
+      "ece": 0.07415357724233639,
+      "calibration_bins": [
+        {
+          "bin_left": 0.0,
+          "bin_right": 0.1,
+          "count": 3,
+          "avg_prob": 0.09126480216259332,
+          "observed_rate": 0.6666666666666666,
+          "gap": 0.5754018645040733
+        },
+        {
+          "bin_left": 0.1,
+          "bin_right": 0.2,
+          "count": 119,
+          "avg_prob": 0.17000203053576776,
+          "observed_rate": 0.4117647058823529,
+          "gap": 0.24176267534658516
+        },
+        {
+          "bin_left": 0.2,
+          "bin_right": 0.30000000000000004,
+          "count": 664,
+          "avg_prob": 0.2613334301481752,
+          "observed_rate": 0.46536144578313254,
+          "gap": 0.20402801563495732
+        },
+        {
+          "bin_left": 0.30000000000000004,
+          "bin_right": 0.4,
+          "count": 2195,
+          "avg_prob": 0.3581918556224503,
+          "observed_rate": 0.46560364464692483,
+          "gap": 0.10741178902447451
+        },
+        {
+          "bin_left": 0.4,
+          "bin_right": 0.5,
+          "count": 4858,
+          "avg_prob": 0.4552636749038368,
+          "observed_rate": 0.49855907780979825,
+          "gap": 0.043295402905961455
+        },
+        {
+          "bin_left": 0.5,
+          "bin_right": 0.6000000000000001,
+          "count": 5023,
+          "avg_prob": 0.543779909907094,
+          "observed_rate": 0.5148317738403345,
+          "gap": 0.0289481360667595
+        },
+        {
+          "bin_left": 0.6000000000000001,
+          "bin_right": 0.7000000000000001,
+          "count": 1792,
+          "avg_prob": 0.6407246379606537,
+          "observed_rate": 0.5094866071428571,
+          "gap": 0.1312380308177966
+        },
+        {
+          "bin_left": 0.7000000000000001,
+          "bin_right": 0.8,
+          "count": 512,
+          "avg_prob": 0.7396738450117872,
+          "observed_rate": 0.54296875,
+          "gap": 0.19670509501178723
+        },
+        {
+          "bin_left": 0.8,
+          "bin_right": 0.9,
+          "count": 150,
+          "avg_prob": 0.8354540922446845,
+          "observed_rate": 0.56,
+          "gap": 0.2754540922446844
+        },
+        {
+          "bin_left": 0.9,
+          "bin_right": 1.0,
+          "count": 6,
+          "avg_prob": 0.9160731280443412,
+          "observed_rate": 0.6666666666666666,
+          "gap": 0.24940646137767453
+        }
+      ]
+    }
+  },
+  "val_risk": {
+    "max_dd_dollar": -31.14,
+    "max_dd_pct": -1111.1111,
+    "max_loss_streak": 7,
+    "max_win_streak": 11,
+    "profit_factor": 1.0178,
+    "sharpe": 0.4226,
+    "trades": 388
+  },
+  "test_risk": {
+    "max_dd_dollar": -19.06,
+    "max_dd_pct": -356.2617,
+    "max_loss_streak": 8,
+    "max_win_streak": 12,
+    "profit_factor": 1.0666,
+    "sharpe": 1.6641,
+    "trades": 565
+  },
+  "down_val_risk": {
+    "max_dd_dollar": -13.54,
+    "max_dd_pct": -256.4103,
+    "max_loss_streak": 6,
+    "max_win_streak": 7,
+    "profit_factor": 1.0093,
+    "sharpe": 0.161,
+    "trades": 207
+  },
+  "down_test_risk": {
+    "max_dd_dollar": -12.09,
+    "max_dd_pct": -251.5625,
+    "max_loss_streak": 5,
+    "max_win_streak": 13,
+    "profit_factor": 1.1143,
+    "sharpe": 1.985,
+    "trades": 286
+  },
+  "wf_results": {
+    "fold_results": [
+      {
+        "fold": 1,
+        "train_size": 38304,
+        "val_size": 7660,
+        "test_size": 6128,
+        "gap_rows": 2,
+        "up_threshold": 0.615,
+        "down_threshold": 0.745,
+        "up_val_metrics": {
+          "threshold": 0.615,
+          "trades": 1726,
+          "trades_per_day": 64.89399477806789,
+          "wr": 0.544611819235226,
+          "precision": 0.544611819235226,
+          "recall": 0.24295683639183252,
+          "f1": 0.3360142984807864,
+          "ev_per_trade": 0.029316338354577143,
+          "ev_per_day": 1.9024543080940006,
+          "selected_mean_probability": 0.7075651361858865,
+          "selected_base_rate": 0.544611819235226,
+          "diagnostics": {
+            "samples": 7660,
+            "brier_score": 0.2663179237677017,
+            "log_loss": 0.7341540876910954,
+            "mean_probability": 0.5039143528898518,
+            "base_rate": 0.5050913838120105,
+            "ece": 0.10041451045789918,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 34,
+                "avg_prob": 0.07523941805719322,
+                "observed_rate": 0.4117647058823529,
+                "gap": 0.33652528782515967
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 182,
+                "avg_prob": 0.1618844790114463,
+                "observed_rate": 0.4725274725274725,
+                "gap": 0.3106429935160262
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 493,
+                "avg_prob": 0.25520852061031835,
+                "observed_rate": 0.486815415821501,
+                "gap": 0.23160689521118266
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 1127,
+                "avg_prob": 0.3562172650680679,
+                "observed_rate": 0.48092280390417036,
+                "gap": 0.12470553883610247
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1931,
+                "avg_prob": 0.4544840096984727,
+                "observed_rate": 0.48886587260486797,
+                "gap": 0.03438186290639528
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1918,
+                "avg_prob": 0.5477444888441511,
+                "observed_rate": 0.5130344108446299,
+                "gap": 0.034710077999521194
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 1179,
+                "avg_prob": 0.6438577655339324,
+                "observed_rate": 0.527565733672604,
+                "gap": 0.11629203186132842
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 590,
+                "avg_prob": 0.7430773737189705,
+                "observed_rate": 0.5542372881355933,
+                "gap": 0.18884008558337728
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 180,
+                "avg_prob": 0.838213229004152,
+                "observed_rate": 0.5388888888888889,
+                "gap": 0.2993243401152631
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 26,
+                "avg_prob": 0.9270492207445387,
+                "observed_rate": 0.5,
+                "gap": 0.42704922074453866
+              }
+            ]
+          }
+        },
+        "down_val_metrics": {
+          "threshold": 0.745,
+          "trades": 445,
+          "trades_per_day": 16.73107049608355,
+          "wr": 0.5460674157303371,
+          "precision": 0.5460674157303371,
+          "recall": 0.06409918227380638,
+          "f1": 0.11473087818696884,
+          "ev_per_trade": 0.032067415730337334,
+          "ev_per_day": 0.5365221932114925,
+          "selected_mean_probability": 0.8108020346296135,
+          "selected_base_rate": 0.5460674157303371,
+          "diagnostics": {
+            "samples": 7660,
+            "brier_score": 0.2663179237677017,
+            "log_loss": 0.7341540876910954,
+            "mean_probability": 0.4960856471101483,
+            "base_rate": 0.49490861618798954,
+            "ece": 0.10041451045789922,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 26,
+                "avg_prob": 0.07295077925546134,
+                "observed_rate": 0.5,
+                "gap": 0.42704922074453866
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 180,
+                "avg_prob": 0.16178677099584818,
+                "observed_rate": 0.46111111111111114,
+                "gap": 0.299324340115263
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 590,
+                "avg_prob": 0.25692262628102935,
+                "observed_rate": 0.4457627118644068,
+                "gap": 0.18884008558337745
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 1179,
+                "avg_prob": 0.35614223446606763,
+                "observed_rate": 0.4724342663273961,
+                "gap": 0.11629203186132847
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1918,
+                "avg_prob": 0.4522555111558489,
+                "observed_rate": 0.4869655891553702,
+                "gap": 0.034710077999521305
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1931,
+                "avg_prob": 0.5455159903015273,
+                "observed_rate": 0.5111341273951321,
+                "gap": 0.03438186290639522
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 1127,
+                "avg_prob": 0.6437827349319322,
+                "observed_rate": 0.5190771960958296,
+                "gap": 0.12470553883610258
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 493,
+                "avg_prob": 0.7447914793896816,
+                "observed_rate": 0.513184584178499,
+                "gap": 0.2316068952111826
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 182,
+                "avg_prob": 0.8381155209885537,
+                "observed_rate": 0.5274725274725275,
+                "gap": 0.3106429935160262
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 34,
+                "avg_prob": 0.9247605819428067,
+                "observed_rate": 0.5882352941176471,
+                "gap": 0.33652528782515967
+              }
+            ]
+          }
+        },
+        "up_test_metrics": {
+          "threshold": 0.615,
+          "trades": 1425,
+          "trades_per_day": 66.97127937336815,
+          "wr": 0.5080701754385964,
+          "precision": 0.5080701754385964,
+          "recall": 0.23606129768503423,
+          "f1": 0.3223508459483526,
+          "ev_per_trade": -0.03974736842105264,
+          "ev_per_day": -2.6619321148825072,
+          "selected_mean_probability": 0.7076118200353795,
+          "selected_base_rate": 0.5080701754385964,
+          "diagnostics": {
+            "samples": 6128,
+            "brier_score": 0.268459612654817,
+            "log_loss": 0.738306363529217,
+            "mean_probability": 0.5087052464750283,
+            "base_rate": 0.5004895561357703,
+            "ece": 0.10979678424779389,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 33,
+                "avg_prob": 0.07586528297495299,
+                "observed_rate": 0.3939393939393939,
+                "gap": 0.31807411096444094
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 120,
+                "avg_prob": 0.15730390820604534,
+                "observed_rate": 0.4166666666666667,
+                "gap": 0.25936275846062135
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 385,
+                "avg_prob": 0.2595088904927984,
+                "observed_rate": 0.4779220779220779,
+                "gap": 0.2184131874292795
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 807,
+                "avg_prob": 0.3549555544137167,
+                "observed_rate": 0.4969021065675341,
+                "gap": 0.1419465521538174
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1580,
+                "avg_prob": 0.45507306942389303,
+                "observed_rate": 0.5,
+                "gap": 0.04492693057610697
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1602,
+                "avg_prob": 0.5464387330122704,
+                "observed_rate": 0.5031210986267166,
+                "gap": 0.043317634385553805
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 959,
+                "avg_prob": 0.6445745909457415,
+                "observed_rate": 0.5046923879040668,
+                "gap": 0.13988220304167476
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 453,
+                "avg_prob": 0.7420807066129361,
+                "observed_rate": 0.5187637969094923,
+                "gap": 0.22331690970344387
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 162,
+                "avg_prob": 0.8379234061286464,
+                "observed_rate": 0.5432098765432098,
+                "gap": 0.2947135295854365
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 27,
+                "avg_prob": 0.9311921201334632,
+                "observed_rate": 0.5925925925925926,
+                "gap": 0.33859952754087064
+              }
+            ]
+          }
+        },
+        "down_test_metrics": {
+          "threshold": 0.745,
+          "trades": 316,
+          "trades_per_day": 14.851174934725847,
+          "wr": 0.5379746835443038,
+          "precision": 0.5379746835443038,
+          "recall": 0.055537406076445604,
+          "f1": 0.10068107787977496,
+          "ev_per_trade": 0.016772151898734267,
+          "ev_per_day": 0.24908616187989688,
+          "selected_mean_probability": 0.8128395475997923,
+          "selected_base_rate": 0.5379746835443038,
+          "diagnostics": {
+            "samples": 6128,
+            "brier_score": 0.268459612654817,
+            "log_loss": 0.7383063635292171,
+            "mean_probability": 0.4912947535249716,
+            "base_rate": 0.49951044386422977,
+            "ece": 0.10979678424779392,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 27,
+                "avg_prob": 0.06880787986653668,
+                "observed_rate": 0.4074074074074074,
+                "gap": 0.3385995275408707
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 162,
+                "avg_prob": 0.1620765938713537,
+                "observed_rate": 0.4567901234567901,
+                "gap": 0.2947135295854364
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 453,
+                "avg_prob": 0.2579192933870638,
+                "observed_rate": 0.48123620309050774,
+                "gap": 0.22331690970344392
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 959,
+                "avg_prob": 0.3554254090542584,
+                "observed_rate": 0.49530761209593327,
+                "gap": 0.13988220304167487
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1602,
+                "avg_prob": 0.4535612669877296,
+                "observed_rate": 0.4968789013732834,
+                "gap": 0.043317634385553805
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1580,
+                "avg_prob": 0.544926930576107,
+                "observed_rate": 0.5,
+                "gap": 0.04492693057610697
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 807,
+                "avg_prob": 0.6450444455862833,
+                "observed_rate": 0.5030978934324659,
+                "gap": 0.14194655215381735
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 385,
+                "avg_prob": 0.7404911095072015,
+                "observed_rate": 0.522077922077922,
+                "gap": 0.2184131874292795
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 120,
+                "avg_prob": 0.8426960917939545,
+                "observed_rate": 0.5833333333333334,
+                "gap": 0.2593627584606212
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 33,
+                "avg_prob": 0.9241347170250468,
+                "observed_rate": 0.6060606060606061,
+                "gap": 0.3180741109644407
+              }
+            ]
+          }
+        },
+        "calibration": {
+          "method": "platt_logit",
+          "fitted": true,
+          "samples": 38304,
+          "class_balance": 0.49736319966583126,
+          "coef": 8.240369543154035,
+          "intercept": 0.04666190410352762
+        },
+        "val_probability_diagnostics": {
+          "samples": 7660,
+          "brier_score": 0.2663179237677017,
+          "log_loss": 0.7341540876910954,
+          "mean_probability": 0.5039143528898518,
+          "base_rate": 0.5050913838120105,
+          "ece": 0.10041451045789918,
+          "calibration_bins": [
+            {
+              "bin_left": 0.0,
+              "bin_right": 0.1,
+              "count": 34,
+              "avg_prob": 0.07523941805719322,
+              "observed_rate": 0.4117647058823529,
+              "gap": 0.33652528782515967
+            },
+            {
+              "bin_left": 0.1,
+              "bin_right": 0.2,
+              "count": 182,
+              "avg_prob": 0.1618844790114463,
+              "observed_rate": 0.4725274725274725,
+              "gap": 0.3106429935160262
+            },
+            {
+              "bin_left": 0.2,
+              "bin_right": 0.30000000000000004,
+              "count": 493,
+              "avg_prob": 0.25520852061031835,
+              "observed_rate": 0.486815415821501,
+              "gap": 0.23160689521118266
+            },
+            {
+              "bin_left": 0.30000000000000004,
+              "bin_right": 0.4,
+              "count": 1127,
+              "avg_prob": 0.3562172650680679,
+              "observed_rate": 0.48092280390417036,
+              "gap": 0.12470553883610247
+            },
+            {
+              "bin_left": 0.4,
+              "bin_right": 0.5,
+              "count": 1931,
+              "avg_prob": 0.4544840096984727,
+              "observed_rate": 0.48886587260486797,
+              "gap": 0.03438186290639528
+            },
+            {
+              "bin_left": 0.5,
+              "bin_right": 0.6000000000000001,
+              "count": 1918,
+              "avg_prob": 0.5477444888441511,
+              "observed_rate": 0.5130344108446299,
+              "gap": 0.034710077999521194
+            },
+            {
+              "bin_left": 0.6000000000000001,
+              "bin_right": 0.7000000000000001,
+              "count": 1179,
+              "avg_prob": 0.6438577655339324,
+              "observed_rate": 0.527565733672604,
+              "gap": 0.11629203186132842
+            },
+            {
+              "bin_left": 0.7000000000000001,
+              "bin_right": 0.8,
+              "count": 590,
+              "avg_prob": 0.7430773737189705,
+              "observed_rate": 0.5542372881355933,
+              "gap": 0.18884008558337728
+            },
+            {
+              "bin_left": 0.8,
+              "bin_right": 0.9,
+              "count": 180,
+              "avg_prob": 0.838213229004152,
+              "observed_rate": 0.5388888888888889,
+              "gap": 0.2993243401152631
+            },
+            {
+              "bin_left": 0.9,
+              "bin_right": 1.0,
+              "count": 26,
+              "avg_prob": 0.9270492207445387,
+              "observed_rate": 0.5,
+              "gap": 0.42704922074453866
+            }
+          ]
+        },
+        "test_probability_diagnostics": {
+          "samples": 6128,
+          "brier_score": 0.268459612654817,
+          "log_loss": 0.738306363529217,
+          "mean_probability": 0.5087052464750283,
+          "base_rate": 0.5004895561357703,
+          "ece": 0.10979678424779389,
+          "calibration_bins": [
+            {
+              "bin_left": 0.0,
+              "bin_right": 0.1,
+              "count": 33,
+              "avg_prob": 0.07586528297495299,
+              "observed_rate": 0.3939393939393939,
+              "gap": 0.31807411096444094
+            },
+            {
+              "bin_left": 0.1,
+              "bin_right": 0.2,
+              "count": 120,
+              "avg_prob": 0.15730390820604534,
+              "observed_rate": 0.4166666666666667,
+              "gap": 0.25936275846062135
+            },
+            {
+              "bin_left": 0.2,
+              "bin_right": 0.30000000000000004,
+              "count": 385,
+              "avg_prob": 0.2595088904927984,
+              "observed_rate": 0.4779220779220779,
+              "gap": 0.2184131874292795
+            },
+            {
+              "bin_left": 0.30000000000000004,
+              "bin_right": 0.4,
+              "count": 807,
+              "avg_prob": 0.3549555544137167,
+              "observed_rate": 0.4969021065675341,
+              "gap": 0.1419465521538174
+            },
+            {
+              "bin_left": 0.4,
+              "bin_right": 0.5,
+              "count": 1580,
+              "avg_prob": 0.45507306942389303,
+              "observed_rate": 0.5,
+              "gap": 0.04492693057610697
+            },
+            {
+              "bin_left": 0.5,
+              "bin_right": 0.6000000000000001,
+              "count": 1602,
+              "avg_prob": 0.5464387330122704,
+              "observed_rate": 0.5031210986267166,
+              "gap": 0.043317634385553805
+            },
+            {
+              "bin_left": 0.6000000000000001,
+              "bin_right": 0.7000000000000001,
+              "count": 959,
+              "avg_prob": 0.6445745909457415,
+              "observed_rate": 0.5046923879040668,
+              "gap": 0.13988220304167476
+            },
+            {
+              "bin_left": 0.7000000000000001,
+              "bin_right": 0.8,
+              "count": 453,
+              "avg_prob": 0.7420807066129361,
+              "observed_rate": 0.5187637969094923,
+              "gap": 0.22331690970344387
+            },
+            {
+              "bin_left": 0.8,
+              "bin_right": 0.9,
+              "count": 162,
+              "avg_prob": 0.8379234061286464,
+              "observed_rate": 0.5432098765432098,
+              "gap": 0.2947135295854365
+            },
+            {
+              "bin_left": 0.9,
+              "bin_right": 1.0,
+              "count": 27,
+              "avg_prob": 0.9311921201334632,
+              "observed_rate": 0.5925925925925926,
+              "gap": 0.33859952754087064
+            }
+          ]
+        },
+        "boundaries": {
+          "fold": 1,
+          "train_start": 0,
+          "train_end": 38304,
+          "val_start": 38306,
+          "val_end": 45966,
+          "test_start": 45968,
+          "test_end": 52096,
+          "gap_rows": 2
+        }
+      },
+      {
+        "fold": 2,
+        "train_size": 40215,
+        "val_size": 7660,
+        "test_size": 6128,
+        "gap_rows": 2,
+        "up_threshold": 0.745,
+        "down_threshold": 0.76,
+        "up_val_metrics": {
+          "threshold": 0.745,
+          "trades": 703,
+          "trades_per_day": 26.431331592689297,
+          "wr": 0.5746799431009957,
+          "precision": 0.5746799431009957,
+          "recall": 0.10303494006630962,
+          "f1": 0.17474048442906576,
+          "ev_per_trade": 0.08614509246088198,
+          "ev_per_day": 2.2769295039164503,
+          "selected_mean_probability": 0.8196577820566626,
+          "selected_base_rate": 0.5746799431009957,
+          "diagnostics": {
+            "samples": 7660,
+            "brier_score": 0.27768712613262253,
+            "log_loss": 0.769192852732455,
+            "mean_probability": 0.49408947526826463,
+            "base_rate": 0.5118798955613577,
+            "ece": 0.1345869508911901,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 141,
+                "avg_prob": 0.06441826307509568,
+                "observed_rate": 0.425531914893617,
+                "gap": 0.36111365181852134
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 361,
+                "avg_prob": 0.15578120075497162,
+                "observed_rate": 0.48753462603878117,
+                "gap": 0.3317534252838096
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 703,
+                "avg_prob": 0.2552150283741862,
+                "observed_rate": 0.5007112375533428,
+                "gap": 0.2454962091791566
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 1141,
+                "avg_prob": 0.3531576976531887,
+                "observed_rate": 0.48816827344434705,
+                "gap": 0.13501057579115833
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1519,
+                "avg_prob": 0.4527357352394477,
+                "observed_rate": 0.5095457537853851,
+                "gap": 0.056810018545937424
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1572,
+                "avg_prob": 0.5490867231805924,
+                "observed_rate": 0.5267175572519084,
+                "gap": 0.022369165928683987
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 1143,
+                "avg_prob": 0.6455822781205447,
+                "observed_rate": 0.5161854768153981,
+                "gap": 0.12939680130514664
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 697,
+                "avg_prob": 0.7435057664998946,
+                "observed_rate": 0.5265423242467718,
+                "gap": 0.2169634422531228
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 298,
+                "avg_prob": 0.8407174821021193,
+                "observed_rate": 0.5805369127516778,
+                "gap": 0.2601805693504414
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 85,
+                "avg_prob": 0.9353942416727026,
+                "observed_rate": 0.5176470588235295,
+                "gap": 0.4177471828491731
+              }
+            ]
+          }
+        },
+        "down_val_metrics": {
+          "threshold": 0.76,
+          "trades": 725,
+          "trades_per_day": 27.258485639686686,
+          "wr": 0.5393103448275862,
+          "precision": 0.5393103448275862,
+          "recall": 0.10457341535169831,
+          "f1": 0.17517921146953405,
+          "ev_per_trade": 0.01929655172413791,
+          "ev_per_day": 0.5259947780678846,
+          "selected_mean_probability": 0.8418089284120407,
+          "selected_base_rate": 0.5393103448275862,
+          "diagnostics": {
+            "samples": 7660,
+            "brier_score": 0.27768712613262253,
+            "log_loss": 0.769192852732455,
+            "mean_probability": 0.5059105247317354,
+            "base_rate": 0.4881201044386423,
+            "ece": 0.13458695089119008,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 85,
+                "avg_prob": 0.06460575832729751,
+                "observed_rate": 0.4823529411764706,
+                "gap": 0.4177471828491731
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 298,
+                "avg_prob": 0.15928251789788084,
+                "observed_rate": 0.41946308724832215,
+                "gap": 0.2601805693504413
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 697,
+                "avg_prob": 0.2564942335001054,
+                "observed_rate": 0.4734576757532281,
+                "gap": 0.2169634422531227
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 1143,
+                "avg_prob": 0.3544177218794553,
+                "observed_rate": 0.48381452318460194,
+                "gap": 0.12939680130514664
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1572,
+                "avg_prob": 0.4509132768194077,
+                "observed_rate": 0.4732824427480916,
+                "gap": 0.02236916592868393
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1519,
+                "avg_prob": 0.5472642647605523,
+                "observed_rate": 0.49045424621461486,
+                "gap": 0.05681001854593748
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 1141,
+                "avg_prob": 0.6468423023468113,
+                "observed_rate": 0.5118317265556529,
+                "gap": 0.13501057579115838
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 703,
+                "avg_prob": 0.7447849716258137,
+                "observed_rate": 0.4992887624466572,
+                "gap": 0.2454962091791565
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 361,
+                "avg_prob": 0.8442187992450284,
+                "observed_rate": 0.5124653739612188,
+                "gap": 0.3317534252838096
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 141,
+                "avg_prob": 0.9355817369249041,
+                "observed_rate": 0.574468085106383,
+                "gap": 0.36111365181852106
+              }
+            ]
+          }
+        },
+        "up_test_metrics": {
+          "threshold": 0.745,
+          "trades": 652,
+          "trades_per_day": 30.642297650130548,
+          "wr": 0.495398773006135,
+          "precision": 0.495398773006135,
+          "recall": 0.10806289729006356,
+          "f1": 0.17742378467453995,
+          "ev_per_trade": -0.06369631901840478,
+          "ev_per_day": -1.9518015665796304,
+          "selected_mean_probability": 0.8233103359653173,
+          "selected_base_rate": 0.495398773006135,
+          "diagnostics": {
+            "samples": 6128,
+            "brier_score": 0.2817417949239347,
+            "log_loss": 0.7798476102804685,
+            "mean_probability": 0.5073319619296198,
+            "base_rate": 0.4877610966057441,
+            "ece": 0.14880289464145482,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 106,
+                "avg_prob": 0.06303975325749205,
+                "observed_rate": 0.46226415094339623,
+                "gap": 0.3992243976859042
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 276,
+                "avg_prob": 0.15108118992958783,
+                "observed_rate": 0.4311594202898551,
+                "gap": 0.28007823036026724
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 517,
+                "avg_prob": 0.2525570177206152,
+                "observed_rate": 0.4526112185686654,
+                "gap": 0.2000542008480502
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 838,
+                "avg_prob": 0.3524407920890198,
+                "observed_rate": 0.4809069212410501,
+                "gap": 0.12846612915203032
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1156,
+                "avg_prob": 0.4521929740250177,
+                "observed_rate": 0.5086505190311419,
+                "gap": 0.05645754500612421
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1274,
+                "avg_prob": 0.551175645004729,
+                "observed_rate": 0.49058084772370486,
+                "gap": 0.06059479728102418
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 969,
+                "avg_prob": 0.6477679543539728,
+                "observed_rate": 0.49019607843137253,
+                "gap": 0.1575718759226003
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 624,
+                "avg_prob": 0.7433491315449867,
+                "observed_rate": 0.5,
+                "gap": 0.24334913154498672
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 280,
+                "avg_prob": 0.8428297222312147,
+                "observed_rate": 0.48928571428571427,
+                "gap": 0.3535440079455004
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 88,
+                "avg_prob": 0.9337511445447284,
+                "observed_rate": 0.5340909090909091,
+                "gap": 0.39966023545381935
+              }
+            ]
+          }
+        },
+        "down_test_metrics": {
+          "threshold": 0.76,
+          "trades": 566,
+          "trades_per_day": 26.600522193211486,
+          "wr": 0.558303886925795,
+          "precision": 0.558303886925795,
+          "recall": 0.10066900286715515,
+          "f1": 0.17058029689608636,
+          "ev_per_trade": 0.055194346289752616,
+          "ev_per_day": 1.4681984334203644,
+          "selected_mean_probability": 0.8425720516388007,
+          "selected_base_rate": 0.558303886925795,
+          "diagnostics": {
+            "samples": 6128,
+            "brier_score": 0.2817417949239347,
+            "log_loss": 0.7798476102804683,
+            "mean_probability": 0.49266803807038023,
+            "base_rate": 0.5122389033942559,
+            "ece": 0.1488028946414548,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 88,
+                "avg_prob": 0.06624885545527145,
+                "observed_rate": 0.4659090909090909,
+                "gap": 0.39966023545381946
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 280,
+                "avg_prob": 0.1571702777687854,
+                "observed_rate": 0.5107142857142857,
+                "gap": 0.3535440079455003
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 624,
+                "avg_prob": 0.25665086845501334,
+                "observed_rate": 0.5,
+                "gap": 0.24334913154498666
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 969,
+                "avg_prob": 0.3522320456460272,
+                "observed_rate": 0.5098039215686274,
+                "gap": 0.1575718759226002
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1274,
+                "avg_prob": 0.44882435499527096,
+                "observed_rate": 0.5094191522762951,
+                "gap": 0.060594797281024126
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1156,
+                "avg_prob": 0.5478070259749823,
+                "observed_rate": 0.4913494809688581,
+                "gap": 0.05645754500612421
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 838,
+                "avg_prob": 0.6475592079109802,
+                "observed_rate": 0.5190930787589498,
+                "gap": 0.12846612915203037
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 517,
+                "avg_prob": 0.7474429822793849,
+                "observed_rate": 0.5473887814313346,
+                "gap": 0.20005420084805026
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 276,
+                "avg_prob": 0.8489188100704121,
+                "observed_rate": 0.5688405797101449,
+                "gap": 0.28007823036026724
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 106,
+                "avg_prob": 0.9369602467425078,
+                "observed_rate": 0.5377358490566038,
+                "gap": 0.399224397685904
+              }
+            ]
+          }
+        },
+        "calibration": {
+          "method": "platt_logit",
+          "fitted": true,
+          "samples": 40215,
+          "class_balance": 0.49680467487255997,
+          "coef": 8.098403811631126,
+          "intercept": 0.07123253267223298
+        },
+        "val_probability_diagnostics": {
+          "samples": 7660,
+          "brier_score": 0.27768712613262253,
+          "log_loss": 0.769192852732455,
+          "mean_probability": 0.49408947526826463,
+          "base_rate": 0.5118798955613577,
+          "ece": 0.1345869508911901,
+          "calibration_bins": [
+            {
+              "bin_left": 0.0,
+              "bin_right": 0.1,
+              "count": 141,
+              "avg_prob": 0.06441826307509568,
+              "observed_rate": 0.425531914893617,
+              "gap": 0.36111365181852134
+            },
+            {
+              "bin_left": 0.1,
+              "bin_right": 0.2,
+              "count": 361,
+              "avg_prob": 0.15578120075497162,
+              "observed_rate": 0.48753462603878117,
+              "gap": 0.3317534252838096
+            },
+            {
+              "bin_left": 0.2,
+              "bin_right": 0.30000000000000004,
+              "count": 703,
+              "avg_prob": 0.2552150283741862,
+              "observed_rate": 0.5007112375533428,
+              "gap": 0.2454962091791566
+            },
+            {
+              "bin_left": 0.30000000000000004,
+              "bin_right": 0.4,
+              "count": 1141,
+              "avg_prob": 0.3531576976531887,
+              "observed_rate": 0.48816827344434705,
+              "gap": 0.13501057579115833
+            },
+            {
+              "bin_left": 0.4,
+              "bin_right": 0.5,
+              "count": 1519,
+              "avg_prob": 0.4527357352394477,
+              "observed_rate": 0.5095457537853851,
+              "gap": 0.056810018545937424
+            },
+            {
+              "bin_left": 0.5,
+              "bin_right": 0.6000000000000001,
+              "count": 1572,
+              "avg_prob": 0.5490867231805924,
+              "observed_rate": 0.5267175572519084,
+              "gap": 0.022369165928683987
+            },
+            {
+              "bin_left": 0.6000000000000001,
+              "bin_right": 0.7000000000000001,
+              "count": 1143,
+              "avg_prob": 0.6455822781205447,
+              "observed_rate": 0.5161854768153981,
+              "gap": 0.12939680130514664
+            },
+            {
+              "bin_left": 0.7000000000000001,
+              "bin_right": 0.8,
+              "count": 697,
+              "avg_prob": 0.7435057664998946,
+              "observed_rate": 0.5265423242467718,
+              "gap": 0.2169634422531228
+            },
+            {
+              "bin_left": 0.8,
+              "bin_right": 0.9,
+              "count": 298,
+              "avg_prob": 0.8407174821021193,
+              "observed_rate": 0.5805369127516778,
+              "gap": 0.2601805693504414
+            },
+            {
+              "bin_left": 0.9,
+              "bin_right": 1.0,
+              "count": 85,
+              "avg_prob": 0.9353942416727026,
+              "observed_rate": 0.5176470588235295,
+              "gap": 0.4177471828491731
+            }
+          ]
+        },
+        "test_probability_diagnostics": {
+          "samples": 6128,
+          "brier_score": 0.2817417949239347,
+          "log_loss": 0.7798476102804685,
+          "mean_probability": 0.5073319619296198,
+          "base_rate": 0.4877610966057441,
+          "ece": 0.14880289464145482,
+          "calibration_bins": [
+            {
+              "bin_left": 0.0,
+              "bin_right": 0.1,
+              "count": 106,
+              "avg_prob": 0.06303975325749205,
+              "observed_rate": 0.46226415094339623,
+              "gap": 0.3992243976859042
+            },
+            {
+              "bin_left": 0.1,
+              "bin_right": 0.2,
+              "count": 276,
+              "avg_prob": 0.15108118992958783,
+              "observed_rate": 0.4311594202898551,
+              "gap": 0.28007823036026724
+            },
+            {
+              "bin_left": 0.2,
+              "bin_right": 0.30000000000000004,
+              "count": 517,
+              "avg_prob": 0.2525570177206152,
+              "observed_rate": 0.4526112185686654,
+              "gap": 0.2000542008480502
+            },
+            {
+              "bin_left": 0.30000000000000004,
+              "bin_right": 0.4,
+              "count": 838,
+              "avg_prob": 0.3524407920890198,
+              "observed_rate": 0.4809069212410501,
+              "gap": 0.12846612915203032
+            },
+            {
+              "bin_left": 0.4,
+              "bin_right": 0.5,
+              "count": 1156,
+              "avg_prob": 0.4521929740250177,
+              "observed_rate": 0.5086505190311419,
+              "gap": 0.05645754500612421
+            },
+            {
+              "bin_left": 0.5,
+              "bin_right": 0.6000000000000001,
+              "count": 1274,
+              "avg_prob": 0.551175645004729,
+              "observed_rate": 0.49058084772370486,
+              "gap": 0.06059479728102418
+            },
+            {
+              "bin_left": 0.6000000000000001,
+              "bin_right": 0.7000000000000001,
+              "count": 969,
+              "avg_prob": 0.6477679543539728,
+              "observed_rate": 0.49019607843137253,
+              "gap": 0.1575718759226003
+            },
+            {
+              "bin_left": 0.7000000000000001,
+              "bin_right": 0.8,
+              "count": 624,
+              "avg_prob": 0.7433491315449867,
+              "observed_rate": 0.5,
+              "gap": 0.24334913154498672
+            },
+            {
+              "bin_left": 0.8,
+              "bin_right": 0.9,
+              "count": 280,
+              "avg_prob": 0.8428297222312147,
+              "observed_rate": 0.48928571428571427,
+              "gap": 0.3535440079455004
+            },
+            {
+              "bin_left": 0.9,
+              "bin_right": 1.0,
+              "count": 88,
+              "avg_prob": 0.9337511445447284,
+              "observed_rate": 0.5340909090909091,
+              "gap": 0.39966023545381935
+            }
+          ]
+        },
+        "boundaries": {
+          "fold": 2,
+          "train_start": 0,
+          "train_end": 40215,
+          "val_start": 40217,
+          "val_end": 47877,
+          "test_start": 47879,
+          "test_end": 54007,
+          "gap_rows": 2
+        }
+      },
+      {
+        "fold": 3,
+        "train_size": 42126,
+        "val_size": 7660,
+        "test_size": 6128,
+        "gap_rows": 2,
+        "up_threshold": 0.65,
+        "down_threshold": 0.8,
+        "up_val_metrics": {
+          "threshold": 0.65,
+          "trades": 1258,
+          "trades_per_day": 47.29817232375979,
+          "wr": 0.5437201907790143,
+          "precision": 0.5437201907790143,
+          "recall": 0.1758806891231679,
+          "f1": 0.2657858946959394,
+          "ev_per_trade": 0.027631160572337166,
+          "ev_per_day": 1.3069033942558805,
+          "selected_mean_probability": 0.7342668960815604,
+          "selected_base_rate": 0.5437201907790143,
+          "diagnostics": {
+            "samples": 7660,
+            "brier_score": 0.26609407112484723,
+            "log_loss": 0.7333300457805494,
+            "mean_probability": 0.5099292097430342,
+            "base_rate": 0.5077023498694517,
+            "ece": 0.09670448222075334,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 23,
+                "avg_prob": 0.0792391133222364,
+                "observed_rate": 0.43478260869565216,
+                "gap": 0.3555434953734158
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 150,
+                "avg_prob": 0.16092275159052738,
+                "observed_rate": 0.4266666666666667,
+                "gap": 0.2657439150761393
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 446,
+                "avg_prob": 0.25707191900666293,
+                "observed_rate": 0.49327354260089684,
+                "gap": 0.2362016235942339
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 1006,
+                "avg_prob": 0.35750284557109313,
+                "observed_rate": 0.48111332007952284,
+                "gap": 0.12361047450842971
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1926,
+                "avg_prob": 0.4542512230238078,
+                "observed_rate": 0.4979231568016615,
+                "gap": 0.043671933777853666
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 2210,
+                "avg_prob": 0.5464518592041663,
+                "observed_rate": 0.5226244343891403,
+                "gap": 0.023827424815025977
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 1122,
+                "avg_prob": 0.6448804198950225,
+                "observed_rate": 0.5204991087344029,
+                "gap": 0.12438131116061968
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 573,
+                "avg_prob": 0.7433235527412363,
+                "observed_rate": 0.5392670157068062,
+                "gap": 0.20405653703443005
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 176,
+                "avg_prob": 0.8379999327363001,
+                "observed_rate": 0.5113636363636364,
+                "gap": 0.3266362963726638
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 28,
+                "avg_prob": 0.9385791562702263,
+                "observed_rate": 0.5,
+                "gap": 0.43857915627022626
+              }
+            ]
+          }
+        },
+        "down_val_metrics": {
+          "threshold": 0.8,
+          "trades": 173,
+          "trades_per_day": 6.50443864229765,
+          "wr": 0.5722543352601156,
+          "precision": 0.5722543352601156,
+          "recall": 0.026252983293556086,
+          "f1": 0.050202839756592295,
+          "ev_per_trade": 0.08156069364161844,
+          "ev_per_day": 0.5305065274151433,
+          "selected_mean_probability": 0.8499369228613264,
+          "selected_base_rate": 0.5722543352601156,
+          "diagnostics": {
+            "samples": 7660,
+            "brier_score": 0.26609407112484723,
+            "log_loss": 0.7333300457805494,
+            "mean_probability": 0.49007079025696576,
+            "base_rate": 0.4922976501305483,
+            "ece": 0.0967044822207534,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 28,
+                "avg_prob": 0.06142084372977362,
+                "observed_rate": 0.5,
+                "gap": 0.43857915627022637
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 176,
+                "avg_prob": 0.1620000672636999,
+                "observed_rate": 0.48863636363636365,
+                "gap": 0.3266362963726638
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 573,
+                "avg_prob": 0.25667644725876376,
+                "observed_rate": 0.4607329842931937,
+                "gap": 0.20405653703442994
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 1122,
+                "avg_prob": 0.3551195801049774,
+                "observed_rate": 0.47950089126559714,
+                "gap": 0.12438131116061973
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 2210,
+                "avg_prob": 0.4535481407958336,
+                "observed_rate": 0.47737556561085975,
+                "gap": 0.023827424815026144
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1926,
+                "avg_prob": 0.5457487769761923,
+                "observed_rate": 0.5020768431983386,
+                "gap": 0.04367193377785372
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 1006,
+                "avg_prob": 0.642497154428907,
+                "observed_rate": 0.5188866799204771,
+                "gap": 0.12361047450842988
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 446,
+                "avg_prob": 0.7429280809933371,
+                "observed_rate": 0.5067264573991032,
+                "gap": 0.2362016235942339
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 150,
+                "avg_prob": 0.8390772484094726,
+                "observed_rate": 0.5733333333333334,
+                "gap": 0.26574391507613926
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 23,
+                "avg_prob": 0.9207608866777635,
+                "observed_rate": 0.5652173913043478,
+                "gap": 0.3555434953734157
+              }
+            ]
+          }
+        },
+        "up_test_metrics": {
+          "threshold": 0.65,
+          "trades": 1041,
+          "trades_per_day": 48.9242819843342,
+          "wr": 0.5148895292987512,
+          "precision": 0.5148895292987512,
+          "recall": 0.1784881784881785,
+          "f1": 0.26508407517309596,
+          "ev_per_trade": -0.026858789625360147,
+          "ev_per_day": -1.3140469973890299,
+          "selected_mean_probability": 0.7452538213721007,
+          "selected_base_rate": 0.5148895292987512,
+          "diagnostics": {
+            "samples": 6128,
+            "brier_score": 0.2689899437746876,
+            "log_loss": 0.7401887909728835,
+            "mean_probability": 0.5153775812969001,
+            "base_rate": 0.4900456919060052,
+            "ece": 0.11567654796126907,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 18,
+                "avg_prob": 0.07064766565851231,
+                "observed_rate": 0.3888888888888889,
+                "gap": 0.31824122323037657
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 131,
+                "avg_prob": 0.15829780082991143,
+                "observed_rate": 0.4732824427480916,
+                "gap": 0.3149846419181802
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 312,
+                "avg_prob": 0.258113329562252,
+                "observed_rate": 0.42628205128205127,
+                "gap": 0.16816872171979924
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 751,
+                "avg_prob": 0.3570562152836245,
+                "observed_rate": 0.49134487350199735,
+                "gap": 0.13428865821837283
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1591,
+                "avg_prob": 0.45411358877962116,
+                "observed_rate": 0.5021998742928976,
+                "gap": 0.04808628551327643
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1779,
+                "avg_prob": 0.5479477480338385,
+                "observed_rate": 0.47835862844294547,
+                "gap": 0.06958911959089303
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 857,
+                "avg_prob": 0.6436717298024877,
+                "observed_rate": 0.4807467911318553,
+                "gap": 0.16292493867063235
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 459,
+                "avg_prob": 0.7438811946552679,
+                "observed_rate": 0.5337690631808278,
+                "gap": 0.21011213147444008
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 194,
+                "avg_prob": 0.8439873434857246,
+                "observed_rate": 0.5360824742268041,
+                "gap": 0.30790486925892047
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 36,
+                "avg_prob": 0.9291423019750302,
+                "observed_rate": 0.5833333333333334,
+                "gap": 0.34580896864169686
+              }
+            ]
+          }
+        },
+        "down_test_metrics": {
+          "threshold": 0.8,
+          "trades": 149,
+          "trades_per_day": 7.002610966057441,
+          "wr": 0.5369127516778524,
+          "precision": 0.5369127516778524,
+          "recall": 0.0256,
+          "f1": 0.04886988393402566,
+          "ev_per_trade": 0.014765100671141118,
+          "ev_per_day": 0.10339425587467488,
+          "selected_mean_probability": 0.8522908061035462,
+          "selected_base_rate": 0.5369127516778524,
+          "diagnostics": {
+            "samples": 6128,
+            "brier_score": 0.2689899437746876,
+            "log_loss": 0.7401887909728835,
+            "mean_probability": 0.4846224187030999,
+            "base_rate": 0.5099543080939948,
+            "ece": 0.115676547961269,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 36,
+                "avg_prob": 0.0708576980249696,
+                "observed_rate": 0.4166666666666667,
+                "gap": 0.3458089686416971
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 194,
+                "avg_prob": 0.15601265651427554,
+                "observed_rate": 0.4639175257731959,
+                "gap": 0.30790486925892036
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 459,
+                "avg_prob": 0.2561188053447321,
+                "observed_rate": 0.4662309368191721,
+                "gap": 0.21011213147444002
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 857,
+                "avg_prob": 0.35632827019751223,
+                "observed_rate": 0.5192532088681447,
+                "gap": 0.1629249386706325
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1779,
+                "avg_prob": 0.4520522519661615,
+                "observed_rate": 0.5216413715570545,
+                "gap": 0.06958911959089298
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1591,
+                "avg_prob": 0.5458864112203787,
+                "observed_rate": 0.49780012570710247,
+                "gap": 0.04808628551327626
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 751,
+                "avg_prob": 0.6429437847163754,
+                "observed_rate": 0.5086551264980027,
+                "gap": 0.13428865821837266
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 312,
+                "avg_prob": 0.7418866704377479,
+                "observed_rate": 0.5737179487179487,
+                "gap": 0.16816872171979924
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 131,
+                "avg_prob": 0.8417021991700887,
+                "observed_rate": 0.5267175572519084,
+                "gap": 0.3149846419181803
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 18,
+                "avg_prob": 0.9293523343414876,
+                "observed_rate": 0.6111111111111112,
+                "gap": 0.3182412232303764
+              }
+            ]
+          }
+        },
+        "calibration": {
+          "method": "platt_logit",
+          "fitted": true,
+          "samples": 42126,
+          "class_balance": 0.49724635616958646,
+          "coef": 7.8974931053634885,
+          "intercept": 0.048966499278519836
+        },
+        "val_probability_diagnostics": {
+          "samples": 7660,
+          "brier_score": 0.26609407112484723,
+          "log_loss": 0.7333300457805494,
+          "mean_probability": 0.5099292097430342,
+          "base_rate": 0.5077023498694517,
+          "ece": 0.09670448222075334,
+          "calibration_bins": [
+            {
+              "bin_left": 0.0,
+              "bin_right": 0.1,
+              "count": 23,
+              "avg_prob": 0.0792391133222364,
+              "observed_rate": 0.43478260869565216,
+              "gap": 0.3555434953734158
+            },
+            {
+              "bin_left": 0.1,
+              "bin_right": 0.2,
+              "count": 150,
+              "avg_prob": 0.16092275159052738,
+              "observed_rate": 0.4266666666666667,
+              "gap": 0.2657439150761393
+            },
+            {
+              "bin_left": 0.2,
+              "bin_right": 0.30000000000000004,
+              "count": 446,
+              "avg_prob": 0.25707191900666293,
+              "observed_rate": 0.49327354260089684,
+              "gap": 0.2362016235942339
+            },
+            {
+              "bin_left": 0.30000000000000004,
+              "bin_right": 0.4,
+              "count": 1006,
+              "avg_prob": 0.35750284557109313,
+              "observed_rate": 0.48111332007952284,
+              "gap": 0.12361047450842971
+            },
+            {
+              "bin_left": 0.4,
+              "bin_right": 0.5,
+              "count": 1926,
+              "avg_prob": 0.4542512230238078,
+              "observed_rate": 0.4979231568016615,
+              "gap": 0.043671933777853666
+            },
+            {
+              "bin_left": 0.5,
+              "bin_right": 0.6000000000000001,
+              "count": 2210,
+              "avg_prob": 0.5464518592041663,
+              "observed_rate": 0.5226244343891403,
+              "gap": 0.023827424815025977
+            },
+            {
+              "bin_left": 0.6000000000000001,
+              "bin_right": 0.7000000000000001,
+              "count": 1122,
+              "avg_prob": 0.6448804198950225,
+              "observed_rate": 0.5204991087344029,
+              "gap": 0.12438131116061968
+            },
+            {
+              "bin_left": 0.7000000000000001,
+              "bin_right": 0.8,
+              "count": 573,
+              "avg_prob": 0.7433235527412363,
+              "observed_rate": 0.5392670157068062,
+              "gap": 0.20405653703443005
+            },
+            {
+              "bin_left": 0.8,
+              "bin_right": 0.9,
+              "count": 176,
+              "avg_prob": 0.8379999327363001,
+              "observed_rate": 0.5113636363636364,
+              "gap": 0.3266362963726638
+            },
+            {
+              "bin_left": 0.9,
+              "bin_right": 1.0,
+              "count": 28,
+              "avg_prob": 0.9385791562702263,
+              "observed_rate": 0.5,
+              "gap": 0.43857915627022626
+            }
+          ]
+        },
+        "test_probability_diagnostics": {
+          "samples": 6128,
+          "brier_score": 0.2689899437746876,
+          "log_loss": 0.7401887909728835,
+          "mean_probability": 0.5153775812969001,
+          "base_rate": 0.4900456919060052,
+          "ece": 0.11567654796126907,
+          "calibration_bins": [
+            {
+              "bin_left": 0.0,
+              "bin_right": 0.1,
+              "count": 18,
+              "avg_prob": 0.07064766565851231,
+              "observed_rate": 0.3888888888888889,
+              "gap": 0.31824122323037657
+            },
+            {
+              "bin_left": 0.1,
+              "bin_right": 0.2,
+              "count": 131,
+              "avg_prob": 0.15829780082991143,
+              "observed_rate": 0.4732824427480916,
+              "gap": 0.3149846419181802
+            },
+            {
+              "bin_left": 0.2,
+              "bin_right": 0.30000000000000004,
+              "count": 312,
+              "avg_prob": 0.258113329562252,
+              "observed_rate": 0.42628205128205127,
+              "gap": 0.16816872171979924
+            },
+            {
+              "bin_left": 0.30000000000000004,
+              "bin_right": 0.4,
+              "count": 751,
+              "avg_prob": 0.3570562152836245,
+              "observed_rate": 0.49134487350199735,
+              "gap": 0.13428865821837283
+            },
+            {
+              "bin_left": 0.4,
+              "bin_right": 0.5,
+              "count": 1591,
+              "avg_prob": 0.45411358877962116,
+              "observed_rate": 0.5021998742928976,
+              "gap": 0.04808628551327643
+            },
+            {
+              "bin_left": 0.5,
+              "bin_right": 0.6000000000000001,
+              "count": 1779,
+              "avg_prob": 0.5479477480338385,
+              "observed_rate": 0.47835862844294547,
+              "gap": 0.06958911959089303
+            },
+            {
+              "bin_left": 0.6000000000000001,
+              "bin_right": 0.7000000000000001,
+              "count": 857,
+              "avg_prob": 0.6436717298024877,
+              "observed_rate": 0.4807467911318553,
+              "gap": 0.16292493867063235
+            },
+            {
+              "bin_left": 0.7000000000000001,
+              "bin_right": 0.8,
+              "count": 459,
+              "avg_prob": 0.7438811946552679,
+              "observed_rate": 0.5337690631808278,
+              "gap": 0.21011213147444008
+            },
+            {
+              "bin_left": 0.8,
+              "bin_right": 0.9,
+              "count": 194,
+              "avg_prob": 0.8439873434857246,
+              "observed_rate": 0.5360824742268041,
+              "gap": 0.30790486925892047
+            },
+            {
+              "bin_left": 0.9,
+              "bin_right": 1.0,
+              "count": 36,
+              "avg_prob": 0.9291423019750302,
+              "observed_rate": 0.5833333333333334,
+              "gap": 0.34580896864169686
+            }
+          ]
+        },
+        "boundaries": {
+          "fold": 3,
+          "train_start": 0,
+          "train_end": 42126,
+          "val_start": 42128,
+          "val_end": 49788,
+          "test_start": 49790,
+          "test_end": 55918,
+          "gap_rows": 2
+        }
+      },
+      {
+        "fold": 4,
+        "train_size": 44037,
+        "val_size": 7660,
+        "test_size": 6128,
+        "gap_rows": 2,
+        "up_threshold": 0.74,
+        "down_threshold": 0.8,
+        "up_val_metrics": {
+          "threshold": 0.74,
+          "trades": 744,
+          "trades_per_day": 27.97284595300261,
+          "wr": 0.5483870967741935,
+          "precision": 0.5483870967741935,
+          "recall": 0.1060566675331427,
+          "f1": 0.1777390546721847,
+          "ev_per_trade": 0.03645161290322574,
+          "ev_per_day": 1.019655352480416,
+          "selected_mean_probability": 0.8148456161793596,
+          "selected_base_rate": 0.5483870967741935,
+          "diagnostics": {
+            "samples": 7660,
+            "brier_score": 0.27274097563342814,
+            "log_loss": 0.7531375619516847,
+            "mean_probability": 0.5121860879169778,
+            "base_rate": 0.5022193211488251,
+            "ece": 0.12220600223439607,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 91,
+                "avg_prob": 0.0711995829625131,
+                "observed_rate": 0.38461538461538464,
+                "gap": 0.31341580165287153
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 284,
+                "avg_prob": 0.15724189267532993,
+                "observed_rate": 0.426056338028169,
+                "gap": 0.26881444535283905
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 535,
+                "avg_prob": 0.2550703802566471,
+                "observed_rate": 0.48411214953271026,
+                "gap": 0.22904176927606318
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 1044,
+                "avg_prob": 0.35594653122149056,
+                "observed_rate": 0.4827586206896552,
+                "gap": 0.12681208946816463
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1578,
+                "avg_prob": 0.4524189078341972,
+                "observed_rate": 0.4968314321926489,
+                "gap": 0.04441252435845172
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1734,
+                "avg_prob": 0.5488383853988614,
+                "observed_rate": 0.510957324106113,
+                "gap": 0.037881061292748375
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 1300,
+                "avg_prob": 0.6464917477513348,
+                "observed_rate": 0.5238461538461539,
+                "gap": 0.12264559390518093
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 715,
+                "avg_prob": 0.7444295739284551,
+                "observed_rate": 0.5356643356643357,
+                "gap": 0.2087652382641194
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 304,
+                "avg_prob": 0.8418483217593526,
+                "observed_rate": 0.5230263157894737,
+                "gap": 0.318822005969879
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 75,
+                "avg_prob": 0.9321018366361642,
+                "observed_rate": 0.4666666666666667,
+                "gap": 0.4654351699694975
+              }
+            ]
+          }
+        },
+        "down_val_metrics": {
+          "threshold": 0.8,
+          "trades": 375,
+          "trades_per_day": 14.099216710182768,
+          "wr": 0.584,
+          "precision": 0.584,
+          "recall": 0.057435090479937057,
+          "f1": 0.10458452722063037,
+          "ev_per_trade": 0.10376000000000007,
+          "ev_per_day": 1.462934725848565,
+          "selected_mean_probability": 0.8636377078149802,
+          "selected_base_rate": 0.584,
+          "diagnostics": {
+            "samples": 7660,
+            "brier_score": 0.27274097563342814,
+            "log_loss": 0.7531375619516847,
+            "mean_probability": 0.4878139120830222,
+            "base_rate": 0.49778067885117494,
+            "ece": 0.12220600223439608,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 75,
+                "avg_prob": 0.06789816336383585,
+                "observed_rate": 0.5333333333333333,
+                "gap": 0.46543516996949746
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 304,
+                "avg_prob": 0.15815167824064738,
+                "observed_rate": 0.4769736842105263,
+                "gap": 0.318822005969879
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 715,
+                "avg_prob": 0.25557042607154495,
+                "observed_rate": 0.4643356643356643,
+                "gap": 0.20876523826411936
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 1300,
+                "avg_prob": 0.35350825224866517,
+                "observed_rate": 0.47615384615384615,
+                "gap": 0.12264559390518098
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1734,
+                "avg_prob": 0.4511616146011385,
+                "observed_rate": 0.48904267589388695,
+                "gap": 0.03788106129274843
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1578,
+                "avg_prob": 0.5475810921658029,
+                "observed_rate": 0.5031685678073511,
+                "gap": 0.04441252435845178
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 1044,
+                "avg_prob": 0.6440534687785094,
+                "observed_rate": 0.5172413793103449,
+                "gap": 0.12681208946816458
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 535,
+                "avg_prob": 0.7449296197433529,
+                "observed_rate": 0.5158878504672897,
+                "gap": 0.22904176927606323
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 284,
+                "avg_prob": 0.8427581073246702,
+                "observed_rate": 0.573943661971831,
+                "gap": 0.26881444535283916
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 91,
+                "avg_prob": 0.9288004170374868,
+                "observed_rate": 0.6153846153846154,
+                "gap": 0.3134158016528714
+              }
+            ]
+          }
+        },
+        "up_test_metrics": {
+          "threshold": 0.74,
+          "trades": 612,
+          "trades_per_day": 28.762402088772845,
+          "wr": 0.5130718954248366,
+          "precision": 0.5130718954248366,
+          "recall": 0.10315374507227333,
+          "f1": 0.17177242888402625,
+          "ev_per_trade": -0.030294117647058805,
+          "ev_per_day": -0.8713315926892945,
+          "selected_mean_probability": 0.8143434521282281,
+          "selected_base_rate": 0.5130718954248366,
+          "diagnostics": {
+            "samples": 6128,
+            "brier_score": 0.2763821689751821,
+            "log_loss": 0.7622389934496245,
+            "mean_probability": 0.5128927800300626,
+            "base_rate": 0.49673629242819844,
+            "ece": 0.13333151374761654,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 70,
+                "avg_prob": 0.06577886038645452,
+                "observed_rate": 0.42857142857142855,
+                "gap": 0.362792568184974
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 217,
+                "avg_prob": 0.15264784729087558,
+                "observed_rate": 0.4377880184331797,
+                "gap": 0.28514017114230417
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 425,
+                "avg_prob": 0.25463129532462964,
+                "observed_rate": 0.4588235294117647,
+                "gap": 0.20419223408713505
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 822,
+                "avg_prob": 0.35520337545629466,
+                "observed_rate": 0.5121654501216545,
+                "gap": 0.15696207466535983
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1278,
+                "avg_prob": 0.45230918752910876,
+                "observed_rate": 0.49608763693270735,
+                "gap": 0.043778449403598596
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1431,
+                "avg_prob": 0.5497747388538308,
+                "observed_rate": 0.48707197763801535,
+                "gap": 0.06270276121581542
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 986,
+                "avg_prob": 0.6449259338363235,
+                "observed_rate": 0.5162271805273834,
+                "gap": 0.1286987533089401
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 585,
+                "avg_prob": 0.7435869132066226,
+                "observed_rate": 0.5094017094017094,
+                "gap": 0.23418520380491326
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 253,
+                "avg_prob": 0.8416984850302868,
+                "observed_rate": 0.549407114624506,
+                "gap": 0.2922913704057808
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 61,
+                "avg_prob": 0.9255500513741826,
+                "observed_rate": 0.4262295081967213,
+                "gap": 0.4993205431774613
+              }
+            ]
+          }
+        },
+        "down_test_metrics": {
+          "threshold": 0.8,
+          "trades": 287,
+          "trades_per_day": 13.488250652741513,
+          "wr": 0.5644599303135889,
+          "precision": 0.5644599303135889,
+          "recall": 0.05252918287937743,
+          "f1": 0.09611391278552359,
+          "ev_per_trade": 0.06682926829268299,
+          "ev_per_day": 0.901409921671019,
+          "selected_mean_probability": 0.8685397104906906,
+          "selected_base_rate": 0.5644599303135889,
+          "diagnostics": {
+            "samples": 6128,
+            "brier_score": 0.2763821689751821,
+            "log_loss": 0.7622389934496245,
+            "mean_probability": 0.4871072199699374,
+            "base_rate": 0.5032637075718016,
+            "ece": 0.1333315137476165,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 61,
+                "avg_prob": 0.07444994862581739,
+                "observed_rate": 0.5737704918032787,
+                "gap": 0.4993205431774613
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 253,
+                "avg_prob": 0.15830151496971318,
+                "observed_rate": 0.4505928853754941,
+                "gap": 0.2922913704057809
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 585,
+                "avg_prob": 0.2564130867933774,
+                "observed_rate": 0.4905982905982906,
+                "gap": 0.2341852038049132
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 986,
+                "avg_prob": 0.35507406616367654,
+                "observed_rate": 0.48377281947261663,
+                "gap": 0.1286987533089401
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 1431,
+                "avg_prob": 0.45022526114616923,
+                "observed_rate": 0.5129280223619846,
+                "gap": 0.06270276121581542
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 1278,
+                "avg_prob": 0.5476908124708911,
+                "observed_rate": 0.5039123630672926,
+                "gap": 0.04377844940359854
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 822,
+                "avg_prob": 0.6447966245437053,
+                "observed_rate": 0.4878345498783455,
+                "gap": 0.15696207466535983
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 425,
+                "avg_prob": 0.7453687046753703,
+                "observed_rate": 0.5411764705882353,
+                "gap": 0.20419223408713505
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 217,
+                "avg_prob": 0.8473521527091243,
+                "observed_rate": 0.5622119815668203,
+                "gap": 0.28514017114230406
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 70,
+                "avg_prob": 0.9342211396135454,
+                "observed_rate": 0.5714285714285714,
+                "gap": 0.36279256818497396
+              }
+            ]
+          }
+        },
+        "calibration": {
+          "method": "platt_logit",
+          "fitted": true,
+          "samples": 44037,
+          "class_balance": 0.4983082407975112,
+          "coef": 7.641069404315308,
+          "intercept": 0.025855908721445813
+        },
+        "val_probability_diagnostics": {
+          "samples": 7660,
+          "brier_score": 0.27274097563342814,
+          "log_loss": 0.7531375619516847,
+          "mean_probability": 0.5121860879169778,
+          "base_rate": 0.5022193211488251,
+          "ece": 0.12220600223439607,
+          "calibration_bins": [
+            {
+              "bin_left": 0.0,
+              "bin_right": 0.1,
+              "count": 91,
+              "avg_prob": 0.0711995829625131,
+              "observed_rate": 0.38461538461538464,
+              "gap": 0.31341580165287153
+            },
+            {
+              "bin_left": 0.1,
+              "bin_right": 0.2,
+              "count": 284,
+              "avg_prob": 0.15724189267532993,
+              "observed_rate": 0.426056338028169,
+              "gap": 0.26881444535283905
+            },
+            {
+              "bin_left": 0.2,
+              "bin_right": 0.30000000000000004,
+              "count": 535,
+              "avg_prob": 0.2550703802566471,
+              "observed_rate": 0.48411214953271026,
+              "gap": 0.22904176927606318
+            },
+            {
+              "bin_left": 0.30000000000000004,
+              "bin_right": 0.4,
+              "count": 1044,
+              "avg_prob": 0.35594653122149056,
+              "observed_rate": 0.4827586206896552,
+              "gap": 0.12681208946816463
+            },
+            {
+              "bin_left": 0.4,
+              "bin_right": 0.5,
+              "count": 1578,
+              "avg_prob": 0.4524189078341972,
+              "observed_rate": 0.4968314321926489,
+              "gap": 0.04441252435845172
+            },
+            {
+              "bin_left": 0.5,
+              "bin_right": 0.6000000000000001,
+              "count": 1734,
+              "avg_prob": 0.5488383853988614,
+              "observed_rate": 0.510957324106113,
+              "gap": 0.037881061292748375
+            },
+            {
+              "bin_left": 0.6000000000000001,
+              "bin_right": 0.7000000000000001,
+              "count": 1300,
+              "avg_prob": 0.6464917477513348,
+              "observed_rate": 0.5238461538461539,
+              "gap": 0.12264559390518093
+            },
+            {
+              "bin_left": 0.7000000000000001,
+              "bin_right": 0.8,
+              "count": 715,
+              "avg_prob": 0.7444295739284551,
+              "observed_rate": 0.5356643356643357,
+              "gap": 0.2087652382641194
+            },
+            {
+              "bin_left": 0.8,
+              "bin_right": 0.9,
+              "count": 304,
+              "avg_prob": 0.8418483217593526,
+              "observed_rate": 0.5230263157894737,
+              "gap": 0.318822005969879
+            },
+            {
+              "bin_left": 0.9,
+              "bin_right": 1.0,
+              "count": 75,
+              "avg_prob": 0.9321018366361642,
+              "observed_rate": 0.4666666666666667,
+              "gap": 0.4654351699694975
+            }
+          ]
+        },
+        "test_probability_diagnostics": {
+          "samples": 6128,
+          "brier_score": 0.2763821689751821,
+          "log_loss": 0.7622389934496245,
+          "mean_probability": 0.5128927800300626,
+          "base_rate": 0.49673629242819844,
+          "ece": 0.13333151374761654,
+          "calibration_bins": [
+            {
+              "bin_left": 0.0,
+              "bin_right": 0.1,
+              "count": 70,
+              "avg_prob": 0.06577886038645452,
+              "observed_rate": 0.42857142857142855,
+              "gap": 0.362792568184974
+            },
+            {
+              "bin_left": 0.1,
+              "bin_right": 0.2,
+              "count": 217,
+              "avg_prob": 0.15264784729087558,
+              "observed_rate": 0.4377880184331797,
+              "gap": 0.28514017114230417
+            },
+            {
+              "bin_left": 0.2,
+              "bin_right": 0.30000000000000004,
+              "count": 425,
+              "avg_prob": 0.25463129532462964,
+              "observed_rate": 0.4588235294117647,
+              "gap": 0.20419223408713505
+            },
+            {
+              "bin_left": 0.30000000000000004,
+              "bin_right": 0.4,
+              "count": 822,
+              "avg_prob": 0.35520337545629466,
+              "observed_rate": 0.5121654501216545,
+              "gap": 0.15696207466535983
+            },
+            {
+              "bin_left": 0.4,
+              "bin_right": 0.5,
+              "count": 1278,
+              "avg_prob": 0.45230918752910876,
+              "observed_rate": 0.49608763693270735,
+              "gap": 0.043778449403598596
+            },
+            {
+              "bin_left": 0.5,
+              "bin_right": 0.6000000000000001,
+              "count": 1431,
+              "avg_prob": 0.5497747388538308,
+              "observed_rate": 0.48707197763801535,
+              "gap": 0.06270276121581542
+            },
+            {
+              "bin_left": 0.6000000000000001,
+              "bin_right": 0.7000000000000001,
+              "count": 986,
+              "avg_prob": 0.6449259338363235,
+              "observed_rate": 0.5162271805273834,
+              "gap": 0.1286987533089401
+            },
+            {
+              "bin_left": 0.7000000000000001,
+              "bin_right": 0.8,
+              "count": 585,
+              "avg_prob": 0.7435869132066226,
+              "observed_rate": 0.5094017094017094,
+              "gap": 0.23418520380491326
+            },
+            {
+              "bin_left": 0.8,
+              "bin_right": 0.9,
+              "count": 253,
+              "avg_prob": 0.8416984850302868,
+              "observed_rate": 0.549407114624506,
+              "gap": 0.2922913704057808
+            },
+            {
+              "bin_left": 0.9,
+              "bin_right": 1.0,
+              "count": 61,
+              "avg_prob": 0.9255500513741826,
+              "observed_rate": 0.4262295081967213,
+              "gap": 0.4993205431774613
+            }
+          ]
+        },
+        "boundaries": {
+          "fold": 4,
+          "train_start": 0,
+          "train_end": 44037,
+          "val_start": 44039,
+          "val_end": 51699,
+          "test_start": 51701,
+          "test_end": 57829,
+          "gap_rows": 2
+        }
+      },
+      {
+        "fold": 5,
+        "train_size": 45948,
+        "val_size": 7660,
+        "test_size": 22997,
+        "gap_rows": 2,
+        "up_threshold": 0.72,
+        "down_threshold": 0.735,
+        "up_val_metrics": {
+          "threshold": 0.72,
+          "trades": 422,
+          "trades_per_day": 15.866318537859009,
+          "wr": 0.54739336492891,
+          "precision": 0.54739336492891,
+          "recall": 0.06115965051628276,
+          "f1": 0.11002619671350322,
+          "ev_per_trade": 0.034573459715639965,
+          "ev_per_day": 0.5485535248041801,
+          "selected_mean_probability": 0.7704944523120949,
+          "selected_base_rate": 0.54739336492891,
+          "diagnostics": {
+            "samples": 7660,
+            "brier_score": 0.26208380976877665,
+            "log_loss": 0.7204023711598392,
+            "mean_probability": 0.5120712889018124,
+            "base_rate": 0.4930809399477807,
+            "ece": 0.08900862947398602,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 5,
+                "avg_prob": 0.09079629418409377,
+                "observed_rate": 0.4,
+                "gap": 0.3092037058159063
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 61,
+                "avg_prob": 0.16641200915628462,
+                "observed_rate": 0.3442622950819672,
+                "gap": 0.17785028592568258
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 276,
+                "avg_prob": 0.25910760040577485,
+                "observed_rate": 0.47101449275362317,
+                "gap": 0.21190689234784832
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 876,
+                "avg_prob": 0.35953273486712417,
+                "observed_rate": 0.4680365296803653,
+                "gap": 0.10850379481324113
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 2268,
+                "avg_prob": 0.45536177165940334,
+                "observed_rate": 0.5004409171075838,
+                "gap": 0.045079145448180424
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 2627,
+                "avg_prob": 0.5468767163308569,
+                "observed_rate": 0.4975256947087933,
+                "gap": 0.04935102162206356
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 1011,
+                "avg_prob": 0.6428595567443833,
+                "observed_rate": 0.4896142433234421,
+                "gap": 0.15324531342094122
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 440,
+                "avg_prob": 0.7416885705307529,
+                "observed_rate": 0.5159090909090909,
+                "gap": 0.225779479621662
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 93,
+                "avg_prob": 0.8278075806742581,
+                "observed_rate": 0.5161290322580645,
+                "gap": 0.3116785484161936
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 3,
+                "avg_prob": 0.910288557779471,
+                "observed_rate": 0.6666666666666666,
+                "gap": 0.2436218911128044
+              }
+            ]
+          }
+        },
+        "down_val_metrics": {
+          "threshold": 0.735,
+          "trades": 205,
+          "trades_per_day": 7.70757180156658,
+          "wr": 0.5902439024390244,
+          "precision": 0.5902439024390244,
+          "recall": 0.031161473087818695,
+          "f1": 0.059197651663405085,
+          "ev_per_trade": 0.1155609756097562,
+          "ev_per_day": 0.8906945169712802,
+          "selected_mean_probability": 0.7890176767492898,
+          "selected_base_rate": 0.5902439024390244,
+          "diagnostics": {
+            "samples": 7660,
+            "brier_score": 0.26208380976877665,
+            "log_loss": 0.7204023711598392,
+            "mean_probability": 0.4879287110981875,
+            "base_rate": 0.5069190600522193,
+            "ece": 0.08900862947398606,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 3,
+                "avg_prob": 0.08971144222052896,
+                "observed_rate": 0.3333333333333333,
+                "gap": 0.24362189111280436
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 93,
+                "avg_prob": 0.17219241932574197,
+                "observed_rate": 0.4838709677419355,
+                "gap": 0.3116785484161935
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 440,
+                "avg_prob": 0.25831142946924696,
+                "observed_rate": 0.48409090909090907,
+                "gap": 0.22577947962166212
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 1011,
+                "avg_prob": 0.3571404432556167,
+                "observed_rate": 0.5103857566765578,
+                "gap": 0.1532453134209411
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 2627,
+                "avg_prob": 0.45312328366914306,
+                "observed_rate": 0.5024743052912067,
+                "gap": 0.04935102162206367
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 2268,
+                "avg_prob": 0.5446382283405967,
+                "observed_rate": 0.49955908289241624,
+                "gap": 0.04507914544818048
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 876,
+                "avg_prob": 0.6404672651328758,
+                "observed_rate": 0.5319634703196348,
+                "gap": 0.10850379481324102
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 276,
+                "avg_prob": 0.7408923995942251,
+                "observed_rate": 0.5289855072463768,
+                "gap": 0.21190689234784832
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 61,
+                "avg_prob": 0.8335879908437154,
+                "observed_rate": 0.6557377049180327,
+                "gap": 0.17785028592568264
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 5,
+                "avg_prob": 0.9092037058159061,
+                "observed_rate": 0.6,
+                "gap": 0.30920370581590617
+              }
+            ]
+          }
+        },
+        "up_test_metrics": {
+          "threshold": 0.72,
+          "trades": 1158,
+          "trades_per_day": 14.502065486802627,
+          "wr": 0.5552677029360967,
+          "precision": 0.5552677029360967,
+          "recall": 0.05578207686301726,
+          "f1": 0.10137958218368151,
+          "ev_per_trade": 0.04945595854922291,
+          "ev_per_day": 0.7172135495934269,
+          "selected_mean_probability": 0.7730759161220983,
+          "selected_base_rate": 0.5552677029360967,
+          "diagnostics": {
+            "samples": 22997,
+            "brier_score": 0.2627645217586227,
+            "log_loss": 0.7224493702698883,
+            "mean_probability": 0.49726620587445886,
+            "base_rate": 0.5012392920815758,
+            "ece": 0.09540375557761814,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 24,
+                "avg_prob": 0.08046096629166297,
+                "observed_rate": 0.375,
+                "gap": 0.294539033708337
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 320,
+                "avg_prob": 0.16323939261323223,
+                "observed_rate": 0.45,
+                "gap": 0.2867606073867678
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 1053,
+                "avg_prob": 0.2589961611217721,
+                "observed_rate": 0.4691358024691358,
+                "gap": 0.21013964134736368
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 3222,
+                "avg_prob": 0.3581225819115487,
+                "observed_rate": 0.4993792675356921,
+                "gap": 0.1412566856241434
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 7117,
+                "avg_prob": 0.4539207249305541,
+                "observed_rate": 0.5055500913306168,
+                "gap": 0.051629366400062715
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 7076,
+                "avg_prob": 0.5456723161701973,
+                "observed_rate": 0.4918032786885246,
+                "gap": 0.05386903748167271
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 2696,
+                "avg_prob": 0.6428369171367038,
+                "observed_rate": 0.5107566765578635,
+                "gap": 0.13208024057884027
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 1214,
+                "avg_prob": 0.7420588310888045,
+                "observed_rate": 0.5461285008237232,
+                "gap": 0.19593033026508133
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 269,
+                "avg_prob": 0.8316187362859618,
+                "observed_rate": 0.5576208178438662,
+                "gap": 0.27399791844209564
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 6,
+                "avg_prob": 0.9141754888510393,
+                "observed_rate": 0.5,
+                "gap": 0.4141754888510393
+              }
+            ]
+          }
+        },
+        "down_test_metrics": {
+          "threshold": 0.735,
+          "trades": 889,
+          "trades_per_day": 11.133278253685264,
+          "wr": 0.5635545556805399,
+          "precision": 0.5635545556805399,
+          "recall": 0.043679163034001746,
+          "f1": 0.08107452059228093,
+          "ev_per_trade": 0.0651181102362206,
+          "ev_per_day": 0.7249780406139946,
+          "selected_mean_probability": 0.7943929854706473,
+          "selected_base_rate": 0.5635545556805399,
+          "diagnostics": {
+            "samples": 22997,
+            "brier_score": 0.2627645217586227,
+            "log_loss": 0.7224493702698883,
+            "mean_probability": 0.5027337941255412,
+            "base_rate": 0.49876070791842414,
+            "ece": 0.09540375557761811,
+            "calibration_bins": [
+              {
+                "bin_left": 0.0,
+                "bin_right": 0.1,
+                "count": 6,
+                "avg_prob": 0.08582451114896067,
+                "observed_rate": 0.5,
+                "gap": 0.41417548885103933
+              },
+              {
+                "bin_left": 0.1,
+                "bin_right": 0.2,
+                "count": 269,
+                "avg_prob": 0.1683812637140382,
+                "observed_rate": 0.4423791821561338,
+                "gap": 0.27399791844209564
+              },
+              {
+                "bin_left": 0.2,
+                "bin_right": 0.30000000000000004,
+                "count": 1214,
+                "avg_prob": 0.25794116891119545,
+                "observed_rate": 0.4538714991762768,
+                "gap": 0.19593033026508133
+              },
+              {
+                "bin_left": 0.30000000000000004,
+                "bin_right": 0.4,
+                "count": 2696,
+                "avg_prob": 0.35716308286329634,
+                "observed_rate": 0.4892433234421365,
+                "gap": 0.13208024057884016
+              },
+              {
+                "bin_left": 0.4,
+                "bin_right": 0.5,
+                "count": 7076,
+                "avg_prob": 0.45432768382980276,
+                "observed_rate": 0.5081967213114754,
+                "gap": 0.053869037481672655
+              },
+              {
+                "bin_left": 0.5,
+                "bin_right": 0.6000000000000001,
+                "count": 7117,
+                "avg_prob": 0.5460792750694459,
+                "observed_rate": 0.49444990866938315,
+                "gap": 0.051629366400062715
+              },
+              {
+                "bin_left": 0.6000000000000001,
+                "bin_right": 0.7000000000000001,
+                "count": 3222,
+                "avg_prob": 0.6418774180884513,
+                "observed_rate": 0.5006207324643079,
+                "gap": 0.1412566856241434
+              },
+              {
+                "bin_left": 0.7000000000000001,
+                "bin_right": 0.8,
+                "count": 1053,
+                "avg_prob": 0.7410038388782278,
+                "observed_rate": 0.5308641975308642,
+                "gap": 0.21013964134736363
+              },
+              {
+                "bin_left": 0.8,
+                "bin_right": 0.9,
+                "count": 320,
+                "avg_prob": 0.8367606073867678,
+                "observed_rate": 0.55,
+                "gap": 0.2867606073867678
+              },
+              {
+                "bin_left": 0.9,
+                "bin_right": 1.0,
+                "count": 24,
+                "avg_prob": 0.919539033708337,
+                "observed_rate": 0.625,
+                "gap": 0.294539033708337
+              }
+            ]
+          }
+        },
+        "calibration": {
+          "method": "platt_logit",
+          "fitted": true,
+          "samples": 45948,
+          "class_balance": 0.4986941760250718,
+          "coef": 7.352503619685833,
+          "intercept": 0.013791192588393071
+        },
+        "val_probability_diagnostics": {
+          "samples": 7660,
+          "brier_score": 0.26208380976877665,
+          "log_loss": 0.7204023711598392,
+          "mean_probability": 0.5120712889018124,
+          "base_rate": 0.4930809399477807,
+          "ece": 0.08900862947398602,
+          "calibration_bins": [
+            {
+              "bin_left": 0.0,
+              "bin_right": 0.1,
+              "count": 5,
+              "avg_prob": 0.09079629418409377,
+              "observed_rate": 0.4,
+              "gap": 0.3092037058159063
+            },
+            {
+              "bin_left": 0.1,
+              "bin_right": 0.2,
+              "count": 61,
+              "avg_prob": 0.16641200915628462,
+              "observed_rate": 0.3442622950819672,
+              "gap": 0.17785028592568258
+            },
+            {
+              "bin_left": 0.2,
+              "bin_right": 0.30000000000000004,
+              "count": 276,
+              "avg_prob": 0.25910760040577485,
+              "observed_rate": 0.47101449275362317,
+              "gap": 0.21190689234784832
+            },
+            {
+              "bin_left": 0.30000000000000004,
+              "bin_right": 0.4,
+              "count": 876,
+              "avg_prob": 0.35953273486712417,
+              "observed_rate": 0.4680365296803653,
+              "gap": 0.10850379481324113
+            },
+            {
+              "bin_left": 0.4,
+              "bin_right": 0.5,
+              "count": 2268,
+              "avg_prob": 0.45536177165940334,
+              "observed_rate": 0.5004409171075838,
+              "gap": 0.045079145448180424
+            },
+            {
+              "bin_left": 0.5,
+              "bin_right": 0.6000000000000001,
+              "count": 2627,
+              "avg_prob": 0.5468767163308569,
+              "observed_rate": 0.4975256947087933,
+              "gap": 0.04935102162206356
+            },
+            {
+              "bin_left": 0.6000000000000001,
+              "bin_right": 0.7000000000000001,
+              "count": 1011,
+              "avg_prob": 0.6428595567443833,
+              "observed_rate": 0.4896142433234421,
+              "gap": 0.15324531342094122
+            },
+            {
+              "bin_left": 0.7000000000000001,
+              "bin_right": 0.8,
+              "count": 440,
+              "avg_prob": 0.7416885705307529,
+              "observed_rate": 0.5159090909090909,
+              "gap": 0.225779479621662
+            },
+            {
+              "bin_left": 0.8,
+              "bin_right": 0.9,
+              "count": 93,
+              "avg_prob": 0.8278075806742581,
+              "observed_rate": 0.5161290322580645,
+              "gap": 0.3116785484161936
+            },
+            {
+              "bin_left": 0.9,
+              "bin_right": 1.0,
+              "count": 3,
+              "avg_prob": 0.910288557779471,
+              "observed_rate": 0.6666666666666666,
+              "gap": 0.2436218911128044
+            }
+          ]
+        },
+        "test_probability_diagnostics": {
+          "samples": 22997,
+          "brier_score": 0.2627645217586227,
+          "log_loss": 0.7224493702698883,
+          "mean_probability": 0.49726620587445886,
+          "base_rate": 0.5012392920815758,
+          "ece": 0.09540375557761814,
+          "calibration_bins": [
+            {
+              "bin_left": 0.0,
+              "bin_right": 0.1,
+              "count": 24,
+              "avg_prob": 0.08046096629166297,
+              "observed_rate": 0.375,
+              "gap": 0.294539033708337
+            },
+            {
+              "bin_left": 0.1,
+              "bin_right": 0.2,
+              "count": 320,
+              "avg_prob": 0.16323939261323223,
+              "observed_rate": 0.45,
+              "gap": 0.2867606073867678
+            },
+            {
+              "bin_left": 0.2,
+              "bin_right": 0.30000000000000004,
+              "count": 1053,
+              "avg_prob": 0.2589961611217721,
+              "observed_rate": 0.4691358024691358,
+              "gap": 0.21013964134736368
+            },
+            {
+              "bin_left": 0.30000000000000004,
+              "bin_right": 0.4,
+              "count": 3222,
+              "avg_prob": 0.3581225819115487,
+              "observed_rate": 0.4993792675356921,
+              "gap": 0.1412566856241434
+            },
+            {
+              "bin_left": 0.4,
+              "bin_right": 0.5,
+              "count": 7117,
+              "avg_prob": 0.4539207249305541,
+              "observed_rate": 0.5055500913306168,
+              "gap": 0.051629366400062715
+            },
+            {
+              "bin_left": 0.5,
+              "bin_right": 0.6000000000000001,
+              "count": 7076,
+              "avg_prob": 0.5456723161701973,
+              "observed_rate": 0.4918032786885246,
+              "gap": 0.05386903748167271
+            },
+            {
+              "bin_left": 0.6000000000000001,
+              "bin_right": 0.7000000000000001,
+              "count": 2696,
+              "avg_prob": 0.6428369171367038,
+              "observed_rate": 0.5107566765578635,
+              "gap": 0.13208024057884027
+            },
+            {
+              "bin_left": 0.7000000000000001,
+              "bin_right": 0.8,
+              "count": 1214,
+              "avg_prob": 0.7420588310888045,
+              "observed_rate": 0.5461285008237232,
+              "gap": 0.19593033026508133
+            },
+            {
+              "bin_left": 0.8,
+              "bin_right": 0.9,
+              "count": 269,
+              "avg_prob": 0.8316187362859618,
+              "observed_rate": 0.5576208178438662,
+              "gap": 0.27399791844209564
+            },
+            {
+              "bin_left": 0.9,
+              "bin_right": 1.0,
+              "count": 6,
+              "avg_prob": 0.9141754888510393,
+              "observed_rate": 0.5,
+              "gap": 0.4141754888510393
+            }
+          ]
+        },
+        "boundaries": {
+          "fold": 5,
+          "train_start": 0,
+          "train_end": 45948,
+          "val_start": 45950,
+          "val_end": 53610,
+          "test_start": 53612,
+          "test_end": 76609,
+          "gap_rows": 2
+        }
+      }
+    ],
+    "config": {
+      "folds": 5,
+      "initial_train_pct": 0.5,
+      "val_pct": 0.1,
+      "test_pct": 0.08,
+      "gap_rows": 2
+    },
+    "avg_up_wr": 0.5173396152208831,
+    "std_up_wr": 0.020149835046402966,
+    "min_up_wr": 0.495398773006135,
+    "max_up_wr": 0.5552677029360967,
+    "avg_down_wr": 0.552241161628416,
+    "std_down_wr": 0.012268173292946808,
+    "min_down_wr": 0.5369127516778524,
+    "max_down_wr": 0.5644599303135889
+  },
+  "wf_avg_wr": 0.5173396152208831,
+  "wf_std_wr": 0.020149835046402966,
+  "wf_avg_down_wr": 0.552241161628416,
+  "wf_std_down_wr": 0.012268173292946808,
+  "wf_worst_up_ev_per_trade": -0.06369631901840478,
+  "calibration": {
+    "method": "platt_logit",
+    "fitted": true,
+    "samples": 49029,
+    "class_balance": 0.4992351465459218,
+    "coef": 7.297968133788592,
+    "intercept": 0.004526627762399706
+  },
+  "val_probability_diagnostics": {
+    "samples": 12258,
+    "brier_score": 0.25959328800560005,
+    "log_loss": 0.7147769582188124,
+    "mean_probability": 0.5074321991114431,
+    "base_rate": 0.49689998368412464,
+    "ece": 0.07993880059770758,
+    "calibration_bins": [
+      {
+        "bin_left": 0.0,
+        "bin_right": 0.1,
+        "count": 9,
+        "avg_prob": 0.08983281614884536,
+        "observed_rate": 0.2222222222222222,
+        "gap": 0.13238940607337685
+      },
+      {
+        "bin_left": 0.1,
+        "bin_right": 0.2,
+        "count": 104,
+        "avg_prob": 0.1602835350455227,
+        "observed_rate": 0.49038461538461536,
+        "gap": 0.3301010803390927
+      },
+      {
+        "bin_left": 0.2,
+        "bin_right": 0.30000000000000004,
+        "count": 354,
+        "avg_prob": 0.25957385386143367,
+        "observed_rate": 0.4322033898305085,
+        "gap": 0.17262953596907482
+      },
+      {
+        "bin_left": 0.30000000000000004,
+        "bin_right": 0.4,
+        "count": 1336,
+        "avg_prob": 0.36050168869531174,
+        "observed_rate": 0.49101796407185627,
+        "gap": 0.13051627537654453
+      },
+      {
+        "bin_left": 0.4,
+        "bin_right": 0.5,
+        "count": 4023,
+        "avg_prob": 0.45702452302677776,
+        "observed_rate": 0.49540144171016653,
+        "gap": 0.03837691868338877
+      },
+      {
+        "bin_left": 0.5,
+        "bin_right": 0.6000000000000001,
+        "count": 4058,
+        "avg_prob": 0.5444038649854451,
+        "observed_rate": 0.4958107442089699,
+        "gap": 0.04859312077647521
+      },
+      {
+        "bin_left": 0.6000000000000001,
+        "bin_right": 0.7000000000000001,
+        "count": 1816,
+        "avg_prob": 0.6411515245721132,
+        "observed_rate": 0.513215859030837,
+        "gap": 0.12793566554127622
+      },
+      {
+        "bin_left": 0.7000000000000001,
+        "bin_right": 0.8,
+        "count": 492,
+        "avg_prob": 0.7363444035697467,
+        "observed_rate": 0.5203252032520326,
+        "gap": 0.21601920031771416
+      },
+      {
+        "bin_left": 0.8,
+        "bin_right": 0.9,
+        "count": 63,
+        "avg_prob": 0.8246184748534128,
+        "observed_rate": 0.5555555555555556,
+        "gap": 0.2690629192978572
+      },
+      {
+        "bin_left": 0.9,
+        "bin_right": 1.0,
+        "count": 3,
+        "avg_prob": 0.9141313371366556,
+        "observed_rate": 0.3333333333333333,
+        "gap": 0.5807980038033222
+      }
+    ]
+  },
+  "test_probability_diagnostics": {
+    "samples": 15322,
+    "brier_score": 0.25932171794421344,
+    "log_loss": 0.7143178070282394,
+    "mean_probability": 0.5052183729687653,
+    "base_rate": 0.4994778749510508,
+    "ece": 0.07415357724233636,
+    "calibration_bins": [
+      {
+        "bin_left": 0.0,
+        "bin_right": 0.1,
+        "count": 6,
+        "avg_prob": 0.08392687195565889,
+        "observed_rate": 0.3333333333333333,
+        "gap": 0.24940646137767442
+      },
+      {
+        "bin_left": 0.1,
+        "bin_right": 0.2,
+        "count": 150,
+        "avg_prob": 0.16454590775531544,
+        "observed_rate": 0.44,
+        "gap": 0.27545409224468453
+      },
+      {
+        "bin_left": 0.2,
+        "bin_right": 0.30000000000000004,
+        "count": 512,
+        "avg_prob": 0.26032615498821277,
+        "observed_rate": 0.45703125,
+        "gap": 0.19670509501178723
+      },
+      {
+        "bin_left": 0.30000000000000004,
+        "bin_right": 0.4,
+        "count": 1792,
+        "avg_prob": 0.35927536203934635,
+        "observed_rate": 0.49051339285714285,
+        "gap": 0.1312380308177965
+      },
+      {
+        "bin_left": 0.4,
+        "bin_right": 0.5,
+        "count": 5023,
+        "avg_prob": 0.4562200900929061,
+        "observed_rate": 0.48516822615966554,
+        "gap": 0.028948136066759445
+      },
+      {
+        "bin_left": 0.5,
+        "bin_right": 0.6000000000000001,
+        "count": 4858,
+        "avg_prob": 0.5447363250961632,
+        "observed_rate": 0.5014409221902018,
+        "gap": 0.043295402905961455
+      },
+      {
+        "bin_left": 0.6000000000000001,
+        "bin_right": 0.7000000000000001,
+        "count": 2195,
+        "avg_prob": 0.6418081443775497,
+        "observed_rate": 0.5343963553530752,
+        "gap": 0.10741178902447457
+      },
+      {
+        "bin_left": 0.7000000000000001,
+        "bin_right": 0.8,
+        "count": 664,
+        "avg_prob": 0.7386665698518247,
+        "observed_rate": 0.5346385542168675,
+        "gap": 0.2040280156349572
+      },
+      {
+        "bin_left": 0.8,
+        "bin_right": 0.9,
+        "count": 119,
+        "avg_prob": 0.8299979694642321,
+        "observed_rate": 0.5882352941176471,
+        "gap": 0.24176267534658502
+      },
+      {
+        "bin_left": 0.9,
+        "bin_right": 1.0,
+        "count": 3,
+        "avg_prob": 0.9087351978374066,
+        "observed_rate": 0.3333333333333333,
+        "gap": 0.5754018645040733
+      }
+    ]
+  },
+  "regime_vol_p5": -1.3770641675589783,
+  "regime_vol_p95": 2.333323347548831,
+  "training_feature_stats": {
+    "body_ratio_n1": {
+      "mean": -0.00339573023036802,
+      "std": 0.7586029901997192
+    },
+    "body_ratio_n2": {
+      "mean": -0.003544819042406554,
+      "std": 0.7585636965572213
+    },
+    "body_ratio_n3": {
+      "mean": -0.0034813575944750877,
+      "std": 0.7585140995964819
+    },
+    "upper_wick_n1": {
+      "mean": 0.20852969387352333,
+      "std": 0.24959474308523208
+    },
+    "upper_wick_n2": {
+      "mean": 0.2085200016895582,
+      "std": 0.24957727597602097
+    },
+    "lower_wick_n1": {
+      "mean": 0.2089787209593831,
+      "std": 0.25411080988018375
+    },
+    "lower_wick_n2": {
+      "mean": 0.20900866288135805,
+      "std": 0.2541488037267092
+    },
+    "volume_ratio_n1": {
+      "mean": 1.0549962750167987,
+      "std": 0.8428907916037939
+    },
+    "volume_ratio_n2": {
+      "mean": 1.0549823159815663,
+      "std": 0.8427795561790026
+    },
+    "funding_rate": {
+      "mean": 3.9684517108032706e-05,
+      "std": 4.249522590159778e-05
+    },
+    "funding_zscore": {
+      "mean": -0.042093223441198195,
+      "std": 1.0632291115879118
+    },
+    "body_ratio": {
+      "mean": -0.0007562748916664134,
+      "std": 0.6190561405446876
+    },
+    "upper_wick_ratio": {
+      "mean": 0.22773768652439347,
+      "std": 0.2372208986716888
+    },
+    "lower_wick_ratio": {
+      "mean": 0.22718412366086732,
+      "std": 0.23652565150032345
+    },
+    "vol_zscore": {
+      "mean": -0.0008031454667018798,
+      "std": 1.058389040316637
+    },
+    "vol_trend": {
+      "mean": 1.007403743972795,
+      "std": 0.36479169682370904
+    },
+    "hour_sin": {
+      "mean": -0.0001410249806669939,
+      "std": 0.7071073329159233
+    },
+    "hour_cos": {
+      "mean": -0.00023723461177013814,
+      "std": 0.7071177133315414
+    },
+    "dow_sin": {
+      "mean": -0.004105181230133158,
+      "std": 0.7064456549952298
+    },
+    "dow_cos": {
+      "mean": -0.009401094820883162,
+      "std": 0.7077044712765086
+    },
+    "atr_percentile_24h": {
+      "mean": 0.48479260398710156,
+      "std": 0.3175456095999479
+    },
+    "vol_regime": {
+      "mean": 0.05454138600976622,
+      "std": 1.2151214345213077
+    },
+    "rsi14": {
+      "mean": 49.90328977614185,
+      "std": 11.235939302215659
+    },
+    "candle_streak": {
+      "mean": 0.9406888899766671,
+      "std": 1.338417677325848
+    },
+    "price_in_range": {
+      "mean": 0.5055182730070933,
+      "std": 0.29750479557635107
+    },
+    "ema_cross_5m": {
+      "mean": 0.007880953546429096,
+      "std": 0.9999771029868686
+    },
+    "body_vs_range5": {
+      "mean": 0.24307430044311082,
+      "std": 0.18921713119125608
+    },
+    "range_expansion": {
+      "mean": 1.1784287937836044,
+      "std": 0.889997767974401
+    },
+    "vwap_dist_20": {
+      "mean": 0.005442843281815664,
+      "std": 1.5348133972436269
+    },
+    "cvd_ratio": {
+      "mean": 0.4954563196255605,
+      "std": 0.13155587693855064
+    },
+    "cvd_delta_norm": {
+      "mean": 806.8291230383603,
+      "std": 41048.19032507409
+    },
+    "cvd_cumulative_5": {
+      "mean": 4021.39514256133,
+      "std": 182816.71136459225
+    },
+    "cvd_cumulative_20": {
+      "mean": 15361.402598850007,
+      "std": 647962.6430959312
+    },
+    "cvd_trend_slope": {
+      "mean": 3.6204356777250997,
+      "std": 4221.796425851448
+    },
+    "cvd_divergence": {
+      "mean": -0.19841075595150684,
+      "std": 0.980068685315007
+    },
+    "oi_change_5bar": {
+      "mean": 4.788391488081955e-05,
+      "std": 0.0067147178743114004
+    }
+  },
+  "report_path": null,
+  "report_trade_rows": 0,
+  "report_hourly_rows": 0,
+  "report_error": "cleared_during_finalization_keep_current_no_report_artifact_committed",
+  "slot": "current",
+  "promotion_state": "current",
+  "saved_at": "2026-04-23T06:10:19.599088",
+  "active_model": true,
+  "retained_after_candidate_review": true,
+  "candidate_review_decision": {
+    "action": "retain_current",
+    "reviewed_candidate_slot": "candidate",
+    "reviewed_candidate_train_date": "2026-04-23T06:17:08.861797",
+    "decision_time": "2026-04-23T06:17:08.867380+00:00",
+    "reason": "candidate_not_promoted_downside_gate_failed",
+    "summary": "Existing current model remains active. Candidate was kept as candidate and not promoted because downside gate failed the minimum win-rate requirement.",
+    "metrics_basis": {
+      "candidate_up_test_wr": 0.5846153846153846,
+      "candidate_up_test_ev_per_day": 0.25636755204594447,
+      "candidate_up_test_trades_per_day": 2.4433857599686744,
+      "candidate_down_test_wr": 0.5719237435008665,
+      "candidate_down_test_ev_per_day": 0.8777393460810549,
+      "candidate_down_test_trades_per_day": 10.844873719245578,
+      "deployment_min_wr": 0.58
+    }
+  },
+  "metadata_schema": "normalized_current_with_candidate_review_v1",
+  "legacy_metadata_notice": "Historical current metrics preserved as recorded; normalized fields added without inventing missing values."
 }

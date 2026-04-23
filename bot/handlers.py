@@ -697,7 +697,7 @@ async def callback_router(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             threshold = await queries.get_ml_threshold()
             text = format_model_status("current (force-promoted)", meta, threshold)
             await query.message.reply_text(
-                f"{text}\n\n&#x26A0;&#xFE0F; Candidate promoted despite failing the 59% gate. "
+                f"{text}\n\n&#x26A0;&#xFE0F; Candidate promoted despite failing the hard deployment gate. "
                 "Monitor live performance closely.",
                 parse_mode="HTML",
                 reply_markup=ml_menu(),
@@ -1379,7 +1379,7 @@ async def _retrain_background(application, chat_id) -> None:
             log.warning("Retrain: failed to save candidate to DB: %s", db_exc)
 
         if result.get("blocked"):
-            # UP side failed the 59% gate — saved to candidate, user decides
+            # UP side failed the hard deployment gate - saved to candidate, user decides
             log.warning(
                 "Retrain: candidate blocked by deployment gate. "
                 "val_wr=%.4f test_wr=%.4f threshold=%.3f | "
@@ -1406,11 +1406,11 @@ async def _retrain_background(application, chat_id) -> None:
                     await notify("<i>Retrain finished, but the Excel report could not be sent to Telegram.</i>")
         else:
             log.info(
-                "Retrain complete. val_wr=%.4f test_wr=%.4f | "
-                "down_enabled=%s down_val_wr=%.4f down_test_wr=%.4f down_threshold=%.3f",
+                "Retrain complete; candidate saved. val_wr=%.4f test_wr=%.4f | "
+                "down_enabled=%s down_val_wr=%.4f down_test_wr=%.4f down_threshold=%.3f promotable=%s",
                 result.get("val_wr", 0),
                 result.get("test_metrics", {}).get("wr", 0),
-                down_enabled, down_val_wr, down_test_wr, down_threshold,
+                down_enabled, down_val_wr, down_test_wr, down_threshold, result.get("promotable", False),
             )
             main_msg, risk_msg = format_retrain_complete(meta, threshold)
             if report_path and not report_error:
@@ -1427,38 +1427,14 @@ async def _retrain_background(application, chat_id) -> None:
                 )
                 if not report_sent:
                     await notify("<i>Retrain finished, but the Excel report could not be sent to Telegram.</i>")
-            # Auto-promote: UP passed the gate — promote candidate to current now.
-            try:
-                from ml import model_store as _ms
-                from core.strategies.ml_strategy import (
-                    request_model_reload as _req_reload,
-                    set_model as _set_model,
-                )
-                _ms.promote_candidate()
-                try:
-                    await _ms.promote_candidate_in_db()
-                except Exception:
-                    log.exception("_retrain_background: failed to persist auto-promotion to DB (disk promote succeeded)")
-                try:
-                    _promoted = await _ms.load_model_from_db("current")
-                    if _promoted:
-                        _set_model(_promoted)
-                except Exception:
-                    log.exception("_retrain_background: failed to preload auto-promoted model into strategy (non-fatal)")
-                _req_reload()
-                log.info("_retrain_background: candidate auto-promoted to current")
-            except Exception:
-                log.exception("_retrain_background: auto-promotion failed (non-fatal)")
-            # If DOWN side did not pass its own gate, ask user whether to override.
             if not down_enabled:
                 from bot.keyboards import down_override_keyboard as _down_kb
                 await notify(
-                    f"\u2139\ufe0f <b>DOWN signal did not pass the 59\u202f% gate</b>\n\n"
+                    f"\u2139\ufe0f <b>DOWN signal did not pass its deployment gate</b>\n\n"
                     f"Val win-rate: <b>{down_val_wr:.1%}</b>  |  "
                     f"Test win-rate: <b>{down_test_wr:.1%}</b>  |  "
                     f"Threshold: <b>{down_threshold}</b>\n\n"
-                    "The UP model has been auto-promoted. "
-                    "Do you want to enable the DOWN signal anyway, or keep it disabled?",
+                    "The candidate is saved but DOWN remains disabled unless you override it after promotion.",
                     reply_markup=_down_kb(),
                 )
 

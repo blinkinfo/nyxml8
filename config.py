@@ -60,7 +60,7 @@ COINBASE_CANDLE_URL: str = "https://api.exchange.coinbase.com/products/BTC-USD/c
 # ML Strategy
 # ---------------------------------------------------------------------------
 ML_MODEL_DIR: str = os.path.join(os.path.dirname(__file__), "models")
-ML_DEFAULT_THRESHOLD: float = 0.535  # Blueprint Section 9: recommended threshold (64.22% WR @ ~50 trades/day)
+ML_DEFAULT_THRESHOLD: float = 0.535  # Legacy fallback only; training now derives side-aware thresholds from strict walk-forward validation.
 MEXC_CVD_URL: str = "https://contract.mexc.com/api/v1/contract/kline/BTC_USDT"
 
 # Training/backtest payout assumption used by the ML threshold sweep.
@@ -68,7 +68,7 @@ MEXC_CVD_URL: str = "https://contract.mexc.com/api/v1/contract/kline/BTC_USDT"
 # Live and demo resolution PnL is computed separately from entry price,
 # shares, and fees when the market resolves.
 # Override via ML_PAYOUT_RATIO env var if your research payout assumption changes.
-ML_PAYOUT_RATIO: float = float(os.getenv("ML_PAYOUT_RATIO", "0.85"))
+ML_PAYOUT_RATIO: float = float(os.getenv("ML_PAYOUT_RATIO", "0.89"))
 
 # ---------------------------------------------------------------------------
 # Inference Debug Logging

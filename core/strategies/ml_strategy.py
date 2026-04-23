@@ -1,7 +1,8 @@
-"""ML strategy using a trained LightGBM model for BTC/USDT 5-min binary prediction.
+"""ML strategy for BTCUSDT 5m next-candle binary prediction.
 
-Returns the IDENTICAL signal dict schema as PatternStrategy.
-Uses get_next_slot_info() + get_slot_prices() exactly as PatternStrategy does.
+Signals are generated while candle N is forming, using features built only from
+candles through N-1 to predict the direction of candle N+1. Returns the same
+signal dict schema as PatternStrategy.
 """
 
 from __future__ import annotations
@@ -197,7 +198,8 @@ class MLStrategy(BaseStrategy):
     async def check_signal(self) -> dict[str, Any] | None:
         """Generate an ML-based signal for slot N+1.
 
-        Called at T-85s before the current slot ends.
+        Called while candle N is still forming. The canonical live feature path
+        excludes candle N from analysis and uses only candles through N-1.
 
         Returns the same signal dict schema as PatternStrategy:
           - skipped=True dict when no trade (below threshold or data issues)
@@ -277,21 +279,15 @@ class MLStrategy(BaseStrategy):
                 ),
             )
 
-            # --- Data quality snapshot (before dropping the forming candle) ---
+            # --- Data quality snapshot on the raw live pull ---
             df5_rows_raw  = len(df5)      if df5      is not None else 0
             cvd_rows_raw  = len(cvd_live) if cvd_live is not None and not cvd_live.empty else 0
 
-            # df5 is passed to build_live_features WITH the still-forming candle N
-            # intact as the last row (index -1).  build_live_features always uses
-            # safe(series, k=1) / iloc[-2] to reference the N-1 (last fully-closed)
-            # candle — the forming candle is never read as a feature value.
-            #
-            # Keeping the forming candle present is required for parity with training:
-            # build_features() operates on a full df5 that includes row i (the "current"
-            # row whose target we are predicting), and all feature shifts are k>=1.
-            # Trimming df5 before calling build_live_features shifts every index by one,
-            # making safe(s,1) return N-2 instead of N-1 — a systematic one-candle lag
-            # that corrupts the canonical feature row and inverts the model's predictions.
+            # The raw live pull may include the still-forming candle N as the last row.
+            # build_live_features keeps that row only as the timestamp anchor for the
+            # signal candle, then explicitly excludes it from feature selection. The
+            # returned feature vector therefore uses only candles through N-1 and is
+            # aligned to a signal generated during candle N for settlement on N+1.
             #
 
             # Row counts (what the model actually sees)
