@@ -104,29 +104,7 @@ def fetch_5m(start_ms: int, end_ms: int) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# Section 3.2 — 15m candles (swap/futures)
-# ---------------------------------------------------------------------------
-
-def fetch_15m(start_ms: int, end_ms: int) -> pd.DataFrame:
-    """Fetch BTC/USDT:USDT 15m futures candles from MEXC."""
-    exchange = ccxt.mexc({"options": {"defaultType": "swap"}})
-    exchange.load_markets()
-    return _paginate_ohlcv(exchange, "BTC/USDT:USDT", "15m", start_ms, end_ms)
-
-
-# ---------------------------------------------------------------------------
-# Section 3.3 — 1h candles (swap/futures)
-# ---------------------------------------------------------------------------
-
-def fetch_1h(start_ms: int, end_ms: int) -> pd.DataFrame:
-    """Fetch BTC/USDT:USDT 1h futures candles from MEXC."""
-    exchange = ccxt.mexc({"options": {"defaultType": "swap"}})
-    exchange.load_markets()
-    return _paginate_ohlcv(exchange, "BTC/USDT:USDT", "1h", start_ms, end_ms)
-
-
-# ---------------------------------------------------------------------------
-# Section 3.4 — Funding rate history
+# Section 3.2 — Funding rate history
 # ---------------------------------------------------------------------------
 
 MEXC_FUNDING_URL = "https://contract.mexc.com/api/v1/contract/funding_rate/history"
@@ -310,7 +288,7 @@ def fetch_funding(start_ms: int, end_ms: int) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# Section 3.5 — CVD via MEXC futures REST (real aggressor-side data)
+# Section 3.3 — CVD via MEXC futures REST (real aggressor-side data)
 # ---------------------------------------------------------------------------
 
 def _kline_vol_to_buy_sell(open_: float, high: float, low: float, close: float, vol: float):
@@ -517,7 +495,7 @@ def fetch_cvd(start_ms: int, end_ms: int) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# Section 3.6 — Gate.io CVD (taker buy/sell volume)
+# Section 3.4 — Gate.io CVD (taker buy/sell volume)
 # ---------------------------------------------------------------------------
 
 GATE_CONTRACT_STATS_URL = "https://api.gateio.ws/api/v4/futures/usdt/contract_stats"
@@ -691,7 +669,7 @@ def fetch_live_gate_cvd(
 def fetch_all(months: int = 5) -> dict:
     """Fetch all 5 data sources for the last `months` months.
 
-    Returns dict with keys: df5, df15, df1h, funding, cvd
+    Returns dict with keys: df5, funding, cvd
       cvd — Gate.io 5m taker buy/sell volume (long_taker_size, short_taker_size, open_interest)
     """
     now = datetime.now(timezone.utc)
@@ -705,14 +683,6 @@ def fetch_all(months: int = 5) -> dict:
     df5 = fetch_5m(start_ms, end_ms)
     print(f"  -> {len(df5)} 5m candles")
 
-    print("  Fetching 15m candles...")
-    df15 = fetch_15m(start_ms, end_ms)
-    print(f"  -> {len(df15)} 15m candles")
-
-    print("  Fetching 1h candles...")
-    df1h = fetch_1h(start_ms, end_ms)
-    print(f"  -> {len(df1h)} 1h candles")
-
     print("  Fetching funding rate history...")
     funding = fetch_funding(start_ms, end_ms)
     print(f"  -> {len(funding)} funding records")
@@ -721,7 +691,7 @@ def fetch_all(months: int = 5) -> dict:
     cvd = fetch_gate_cvd(start_ms, end_ms)
     print(f"  -> {len(cvd)} CVD candles")
 
-    return {"df5": df5, "df15": df15, "df1h": df1h, "funding": funding, "cvd": cvd}
+    return {"df5": df5, "funding": funding, "cvd": cvd}
 
 
 # ---------------------------------------------------------------------------
@@ -759,82 +729,6 @@ def fetch_live_5m(
     ohlcv = exchange.fetch_ohlcv("BTC/USDT", timeframe="5m", limit=limit)
     df = _ohlcv_to_df(ohlcv)
     return df.sort_values("timestamp").reset_index(drop=True)
-
-
-def fetch_live_15m(
-    limit: int = 100,
-    *,
-    end_ms: int | None = None,
-    anchor_timestamps: pd.Series | pd.Index | list | None = None,
-) -> pd.DataFrame:
-    """Fetch the most recent `limit` 15m candles from MEXC futures.
-
-    When anchor_timestamps is provided, the returned window is explicitly
-    anchored to the current live 5m frame rather than to exchange wall-clock
-    timing. This keeps higher-timeframe context selection aligned with the
-    canonical df5 ts_n1 merge semantics used by build_features().
-    """
-    effective_limit = max(1, int(limit))
-    buffer_candles = min(max(12, effective_limit // 4), 48)
-    window_candles = effective_limit + buffer_candles
-
-    anchor_end_ms = None
-    if anchor_timestamps is not None:
-        anchor_index = pd.to_datetime(pd.Index(anchor_timestamps), utc=True)
-        anchor_index = anchor_index[anchor_index.notna()]
-        if len(anchor_index) > 0:
-            anchor_end_ms = int(anchor_index.max().timestamp() * 1000) + (5 * 60 * 1000)
-
-    resolved_end_ms = int(end_ms) if end_ms is not None else anchor_end_ms
-    if resolved_end_ms is None:
-        exchange = ccxt.mexc({"options": {"defaultType": "swap"}})
-        ohlcv = exchange.fetch_ohlcv("BTC/USDT:USDT", timeframe="15m", limit=effective_limit)
-        df = _ohlcv_to_df(ohlcv)
-        return df.sort_values("timestamp").reset_index(drop=True)
-
-    start_ms = resolved_end_ms - (window_candles * 15 * 60 * 1000)
-    df = fetch_15m(start_ms, resolved_end_ms)
-    if df.empty:
-        return df
-    return df.tail(effective_limit).sort_values("timestamp").reset_index(drop=True)
-
-
-def fetch_live_1h(
-    limit: int = 60,
-    *,
-    end_ms: int | None = None,
-    anchor_timestamps: pd.Series | pd.Index | list | None = None,
-) -> pd.DataFrame:
-    """Fetch the most recent `limit` 1h candles from MEXC futures.
-
-    When anchor_timestamps is provided, the returned window is explicitly
-    anchored to the current live 5m frame rather than to exchange wall-clock
-    timing. This keeps higher-timeframe context selection aligned with the
-    canonical df5 ts_n1 merge semantics used by build_features().
-    """
-    effective_limit = max(1, int(limit))
-    buffer_candles = min(max(8, effective_limit // 4), 24)
-    window_candles = effective_limit + buffer_candles
-
-    anchor_end_ms = None
-    if anchor_timestamps is not None:
-        anchor_index = pd.to_datetime(pd.Index(anchor_timestamps), utc=True)
-        anchor_index = anchor_index[anchor_index.notna()]
-        if len(anchor_index) > 0:
-            anchor_end_ms = int(anchor_index.max().timestamp() * 1000) + (5 * 60 * 1000)
-
-    resolved_end_ms = int(end_ms) if end_ms is not None else anchor_end_ms
-    if resolved_end_ms is None:
-        exchange = ccxt.mexc({"options": {"defaultType": "swap"}})
-        ohlcv = exchange.fetch_ohlcv("BTC/USDT:USDT", timeframe="1h", limit=effective_limit)
-        df = _ohlcv_to_df(ohlcv)
-        return df.sort_values("timestamp").reset_index(drop=True)
-
-    start_ms = resolved_end_ms - (window_candles * 60 * 60 * 1000)
-    df = fetch_1h(start_ms, resolved_end_ms)
-    if df.empty:
-        return df
-    return df.tail(effective_limit).sort_values("timestamp").reset_index(drop=True)
 
 
 def fetch_live_funding() -> float | None:

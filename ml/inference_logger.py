@@ -115,8 +115,6 @@ def log_inference(
     infer_time_utc: str | None = None,
     # --- Data quality ---
     df5_rows: int,
-    df15_rows: int,
-    df1h_rows: int,
     cvd_rows: int,
     funding_buf_len: int,
     candle_n1_ts: str | None,       # ISO timestamp of the N-1 5m candle
@@ -163,8 +161,6 @@ def log_inference(
             # Data quality — lets you spot silent data shortages
             "data": {
                 "df5_rows":        df5_rows,
-                "df15_rows":       df15_rows,
-                "df1h_rows":       df1h_rows,
                 "cvd_rows":        cvd_rows,
                 "funding_buf_len": funding_buf_len,
                 "candle_n1_ts":    candle_n1_ts,
@@ -175,7 +171,7 @@ def log_inference(
             # NaN breakdown — which features were missing and why inference skipped
             "nan_features": nan_features,
 
-            # All 26 feature values (None where NaN/missing)
+            # All 36 feature values (None where NaN/missing)
             "features": _serialise_features(feature_names, feature_row),
 
             # Model output
@@ -332,8 +328,6 @@ def log_skipped_data(
     slot_end_str: str,
     skip_reason: str,
     df5_rows: int = 0,
-    df15_rows: int = 0,
-    df1h_rows: int = 0,
     cvd_rows: int = 0,
     funding_buf_len: int = 0,
     nan_features: list[str] | None = None,
@@ -351,8 +345,6 @@ def log_skipped_data(
         slot_start_str=slot_start_str,
         slot_end_str=slot_end_str,
         df5_rows=df5_rows,
-        df15_rows=df15_rows,
-        df1h_rows=df1h_rows,
         cvd_rows=cvd_rows,
         funding_buf_len=funding_buf_len,
         candle_n1_ts=None,

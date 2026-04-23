@@ -25,7 +25,7 @@ import config as cfg
 
 log = logging.getLogger(__name__)
 
-FEATURE_COLS = feat_eng.FEATURE_COLS  # 42 features in exact order
+FEATURE_COLS = feat_eng.FEATURE_COLS  # 36 features in exact order
 
 # Module-level reload flag so cmd_promote_model can signal a reload
 _RELOAD_REQUESTED = False
@@ -245,12 +245,12 @@ class MLStrategy(BaseStrategy):
 
         try:
             # Compute the canonical slot-aligned data window for feature parity
-            # with the training path.  All fetchers use the same end_ms boundary
-            # so the 5m/15m/1h/CVD data is exactly what training would have seen.
+            # with the training path. All live fetchers use the same end_ms
+            # boundary so the 5m, funding, and CVD inputs match training.
             slot_end_ms = (int(slot_ts) * 1000) if isinstance(slot_ts, (int, float)) else int(slot_ts.timestamp() * 1000)  # exclusive boundary — slot_ts is seconds from scheduler, so multiply by 1000
             # Look-back: enough for the model's full context (400 candles) plus
-            # the 1h warmup buffer.  450 * 5min = 37.5h, which safely covers
-            # the entire training lookback for any feature.
+            # extra 5m warmup history for rolling features. 450 * 5min = 37.5h,
+            # which safely covers the full training lookback.
             data_start_ms = slot_end_ms - (450 * 5 * 60 * 1000)
 
             log.info(
@@ -259,9 +259,7 @@ class MLStrategy(BaseStrategy):
             )
 
             # Fetch live data with time-range anchored fetchers.
-            # fetch_live_5m  → canonical pagination path (start_ms, end_ms)
-            # fetch_live_15m → anchored to the same slot_end_ms
-            # fetch_live_1h  → anchored to the same slot_end_ms
+            # fetch_live_5m       → canonical pagination path (start_ms, end_ms)
             # fetch_live_gate_cvd → anchored to the same slot_end_ms
             loop = asyncio.get_running_loop()
             df5 = await loop.run_in_executor(
@@ -271,15 +269,7 @@ class MLStrategy(BaseStrategy):
                 ),
             )
 
-            df15, df1h, funding_rate, cvd_live = await asyncio.gather(
-                loop.run_in_executor(
-                    None,
-                    lambda: data_fetcher.fetch_live_15m(100, end_ms=slot_end_ms),
-                ),
-                loop.run_in_executor(
-                    None,
-                    lambda: data_fetcher.fetch_live_1h(60, end_ms=slot_end_ms),
-                ),
+            funding_rate, cvd_live = await asyncio.gather(
                 loop.run_in_executor(None, data_fetcher.fetch_live_funding),
                 loop.run_in_executor(
                     None,
@@ -289,8 +279,6 @@ class MLStrategy(BaseStrategy):
 
             # --- Data quality snapshot (before dropping the forming candle) ---
             df5_rows_raw  = len(df5)      if df5      is not None else 0
-            df15_rows     = len(df15)     if df15     is not None else 0
-            df1h_rows     = len(df1h)     if df1h     is not None else 0
             cvd_rows_raw  = len(cvd_live) if cvd_live is not None and not cvd_live.empty else 0
 
             # df5 is passed to build_live_features WITH the still-forming candle N
@@ -303,11 +291,8 @@ class MLStrategy(BaseStrategy):
             # row whose target we are predicting), and all feature shifts are k>=1.
             # Trimming df5 before calling build_live_features shifts every index by one,
             # making safe(s,1) return N-2 instead of N-1 — a systematic one-candle lag
-            # that corrupts all 42 features and inverts the model's predictions.
+            # that corrupts the canonical feature row and inverts the model's predictions.
             #
-            # 15m/1h/CVD are also NOT trimmed: build_live_features selects the most
-            # recent candle with timestamp <= ts_n1 (the N-1 5m bar's timestamp) via
-            # backward merge, so no trimming is needed or correct there either.
 
             # Row counts (what the model actually sees)
             df5_rows  = len(df5)
@@ -391,7 +376,7 @@ class MLStrategy(BaseStrategy):
 
             # Build feature row — returns (row, nan_features) 2-tuple
             feature_row, nan_features = feat_eng.build_live_features(
-                df5, df15, df1h, funding_rate, funding_feature_records, cvd_live
+                df5, funding_rate, funding_feature_records, cvd_live
             )
             if feature_row is None:
                 log.warning("MLStrategy: insufficient data for features, skipping")
@@ -401,8 +386,6 @@ class MLStrategy(BaseStrategy):
                     slot_start_str=slot_start_str,
                     slot_end_str=slot_end_str,
                     df5_rows=df5_rows,
-                    df15_rows=df15_rows,
-                    df1h_rows=df1h_rows,
                     cvd_rows=cvd_rows,
                     funding_buf_len=funding_buf_len,
                     candle_n1_ts=candle_n1_ts,
@@ -495,8 +478,6 @@ class MLStrategy(BaseStrategy):
                                     slot_start_str=slot_start_str,
                                     slot_end_str=slot_end_str,
                                     df5_rows=df5_rows,
-                                    df15_rows=df15_rows,
-                                    df1h_rows=df1h_rows,
                                     cvd_rows=cvd_rows,
                                     funding_buf_len=funding_buf_len,
                                     candle_n1_ts=candle_n1_ts,
@@ -564,8 +545,6 @@ class MLStrategy(BaseStrategy):
                     slot_start_str=slot_start_str,
                     slot_end_str=slot_end_str,
                     df5_rows=df5_rows,
-                    df15_rows=df15_rows,
-                    df1h_rows=df1h_rows,
                     cvd_rows=cvd_rows,
                     funding_buf_len=funding_buf_len,
                     candle_n1_ts=candle_n1_ts,
@@ -630,8 +609,6 @@ class MLStrategy(BaseStrategy):
                     slot_start_str=slot_start_str,
                     slot_end_str=slot_end_str,
                     df5_rows=df5_rows,
-                    df15_rows=df15_rows,
-                    df1h_rows=df1h_rows,
                     cvd_rows=cvd_rows,
                     funding_buf_len=funding_buf_len,
                     candle_n1_ts=candle_n1_ts,
@@ -680,8 +657,6 @@ class MLStrategy(BaseStrategy):
                     slot_start_str=slot_start_str,
                     slot_end_str=slot_end_str,
                     df5_rows=df5_rows,
-                    df15_rows=df15_rows,
-                    df1h_rows=df1h_rows,
                     cvd_rows=cvd_rows,
                     funding_buf_len=funding_buf_len,
                     candle_n1_ts=candle_n1_ts,
@@ -725,8 +700,6 @@ class MLStrategy(BaseStrategy):
                 slot_start_str=slot_start_str,
                 slot_end_str=slot_end_str,
                 df5_rows=df5_rows,
-                df15_rows=df15_rows,
-                df1h_rows=df1h_rows,
                 cvd_rows=cvd_rows,
                 funding_buf_len=funding_buf_len,
                 candle_n1_ts=candle_n1_ts,
