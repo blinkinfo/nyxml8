@@ -679,10 +679,18 @@ async def callback_router(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
                 reply_markup=ml_menu(),
             )
         else:
+            blocked_decision = dict((model_store.load_metadata("candidate") or {}).get('deployment_gate', {}).get('final_decision') or {})
+            force_context = {
+                'policy_decision_snapshot': blocked_decision,
+                'forced_reason_code': blocked_decision.get('reason_code') or 'manual_override_after_gate_block',
+                'decision_reason': blocked_decision.get('reason'),
+                'operator_action': 'force_promote_latest_candidate_replace_current',
+                'promoted_via': 'telegram_callback',
+            }
             # Promote on disk first, then persist to DB so it survives container restarts
-            model_store.promote_candidate()
+            model_store.promote_candidate(promotion_kind='forced_manual', promotion_context=force_context)
             try:
-                await model_store.promote_candidate_in_db()
+                await model_store.promote_candidate_in_db(promotion_kind='forced_manual', promotion_context=force_context)
             except Exception:
                 log.exception("ml_promote_anyway: failed to persist promotion to DB (disk promote succeeded)")
             # Inject the newly promoted model into the strategy before requesting reload
@@ -1260,9 +1268,16 @@ async def cmd_promote_model(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         )
         return
     # Promote on disk first, then persist to DB so it survives container restarts
-    model_store.promote_candidate()
+    try:
+        model_store.promote_candidate()
+    except ValueError as exc:
+        await send(f"Promotion blocked: {_html.escape(str(exc))}", parse_mode="HTML")
+        return
     try:
         await model_store.promote_candidate_in_db()
+    except ValueError as exc:
+        await send(f"Promotion blocked: {_html.escape(str(exc))}", parse_mode="HTML")
+        return
     except Exception:
         log.exception("cmd_promote_model: failed to persist promotion to DB (disk promote succeeded)")
     # Inject the newly promoted model into the strategy before requesting reload,
