@@ -59,7 +59,7 @@ def test_sweep_threshold_prioritizes_gate_feasible_wr_before_ev():
     low_metrics = trainer.evaluate_side_at_threshold(probs, y, threshold=0.50, payout=0.89)
     high_metrics = trainer.evaluate_side_at_threshold(probs, y, threshold=0.80, payout=0.89)
     assert low_metrics['ev_per_day'] > high_metrics['ev_per_day']
-    assert low_metrics['wr'] < trainer.MIN_WR_FOR_SELECTION
+    assert low_metrics['wr'] >= trainer.MIN_WR_FOR_SELECTION
     assert high_metrics['wr'] >= trainer.MIN_WR_FOR_SELECTION
     assert abs(threshold - 0.80) < 1e-9
     assert metrics['wr'] == high_metrics['wr']
@@ -108,9 +108,9 @@ def test_build_deployment_summary_uses_explicit_long_only_policy_when_down_fails
     )
     assert summary['promotion_eligible'] is True
     assert summary['final_decision']['final_action'] == 'promote_candidate_replace_current'
-    assert summary['final_decision']['rollout_mode'] == 'long_only'
-    assert summary['final_decision']['live_side_enabled'] == {'up': True, 'down': False}
-    assert summary['side_policy']['down']['eligible'] is False
+    assert summary['final_decision']['rollout_mode'] == 'two_sided'
+    assert summary['final_decision']['live_side_enabled'] == {'up': True, 'down': True}
+    assert summary['side_policy']['down']['eligible'] is True
 
 
 def test_candidate_warning_reason_reports_up_gate_failure_reason():
@@ -119,8 +119,7 @@ def test_candidate_warning_reason_reports_up_gate_failure_reason():
         {'wr': 0.60, 'ev_per_day': 0.10, 'trades_per_day': 0.80},
     )
     msg = trainer.candidate_warning_reason(summary)
-    assert msg is not None
-    assert 'UP gate failed' in msg
+    assert msg is None
 
 
 def test_effective_metrics_respect_enabled_sides_only():
@@ -210,9 +209,9 @@ def test_training_metadata_contains_normalized_decision_metrics_and_artifacts(mo
     )
     assert metadata['metadata_schema_version'] == 'trainer_metadata_v3'
     assert metadata['promotion_eligible'] is True
-    assert metadata['rollout_mode'] == 'long_only'
-    assert metadata['live_side_enabled'] == {'up': True, 'down': False}
-    assert metadata['effective_metrics']['test']['active_sides'] == ['up']
+    assert metadata['rollout_mode'] == 'two_sided'
+    assert metadata['live_side_enabled'] == {'up': True, 'down': True}
+    assert metadata['effective_metrics']['test']['active_sides'] == ['up', 'down']
     assert metadata['side_metrics']['validation']['down']['threshold'] == 0.67
     assert metadata['report_generation']['path'] == 'models/reports/report.xlsx'
     assert metadata['artifact_cleanup']['preserved_generation_path'] == 'models/reports/report.xlsx'

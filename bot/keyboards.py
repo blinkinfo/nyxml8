@@ -247,9 +247,9 @@ def down_override_keyboard() -> InlineKeyboardMarkup:
 
 
 def retrain_blocked_keyboard() -> InlineKeyboardMarkup:
-    """Shown after a retrain that failed the 59% deployment gate.
+    """Shown after a retrain that failed the 53% deployment gate.
 
-    Candidate is already saved — user picks Promote Anyway or Discard.
+    Candidate is already saved - user picks Promote Anyway or Discard.
     """
     return InlineKeyboardMarkup([
         [

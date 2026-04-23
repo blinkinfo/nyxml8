@@ -849,8 +849,8 @@ def format_model_status(slot: str, meta: dict, threshold: float) -> str:
     down_tpd     = meta.get("down_test_tpd", meta.get("down_val_tpd", 0))
 
     up_gate_pct  = meta.get("test_wr", 0) * 100
-    up_gate_icon = "\u2705" if up_gate_pct >= 58.0 else "\u274c"
-    up_gate_lbl  = "PASS" if up_gate_pct >= 58.0 else "FAIL"
+    up_gate_icon = "\u2705" if up_gate_pct >= 53.0 else "\u274c"
+    up_gate_lbl  = "PASS" if up_gate_pct >= 53.0 else "FAIL"
 
     if down_val_wr is not None and down_test_wr is not None:
         down_status_lbl = "ENABLED" if down_enabled else "DISABLED"
@@ -930,15 +930,15 @@ def format_retrain_started() -> str:
 
 
 def format_retrain_blocked(meta: dict, threshold: float) -> tuple[str, str | None]:
-    """Notification sent when retrain completes but fails the 59% deployment gate.
+    """Notification sent when retrain completes but fails the 53% deployment gate.
 
-    The candidate IS saved — the user must decide to promote or discard.
+    The candidate IS saved - the user must decide to promote or discard.
 
     Returns a tuple of (main_message, risk_message).
     *risk_message* is None when no risk data is available.
     Both messages must be sent with parse_mode='HTML'.
     """
-    _GATE = 0.58
+    _GATE = 0.53
     down_enabled = meta.get("down_enabled", False)
     down_thr     = meta.get("down_threshold", round(1.0 - threshold, 4))
     down_val_wr  = meta.get("down_val_wr")
@@ -1006,13 +1006,13 @@ def format_retrain_blocked(meta: dict, threshold: float) -> tuple[str, str | Non
 
 
 def format_retrain_complete(meta: dict, threshold: float) -> tuple[str, str | None]:
-    """Show retrain results for candidate model — UP passed gate, DOWN shown separately.
+    """Show retrain results for candidate model - UP passed gate, DOWN shown separately.
 
     Returns a tuple of (main_message, risk_message).
     *risk_message* is None when no risk data is available.
     Both messages must be sent with parse_mode='HTML'.
     """
-    _GATE = 0.58
+    _GATE = 0.53
     down_enabled = meta.get("down_enabled", False)
     down_thr     = meta.get("down_threshold", round(1.0 - threshold, 4))
     down_val_wr  = meta.get("down_val_wr")

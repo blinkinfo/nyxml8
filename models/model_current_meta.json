@@ -8618,7 +8618,7 @@
   "artifact_state": {
     "slot": "current",
     "slot_state": "current",
-    "saved_at": "2026-04-23T07:14:13.317299+00:00",
+    "saved_at": "2026-04-23T10:40:40.996173+00:00",
     "model_path": "/home/nebula/nyxml8/ml/../models/model_current.lgb",
     "metadata_path": "/home/nebula/nyxml8/ml/../models/model_current_meta.json",
     "report": {
@@ -8639,44 +8639,44 @@
     "lifecycle_state": {
       "schema_version": "model_lifecycle_v2",
       "slot_state": "current",
-      "review_state": "promoted_current",
+      "review_state": "retained_current_after_candidate_review",
       "active_model": true,
       "retained_as_candidate": true,
       "retained_current": true,
-      "promoted_to_current": true,
+      "promoted_to_current": false,
       "candidate_created_at": "2026-04-23T07:13:48.474549",
-      "saved_at": "2026-04-23T07:14:13.317299+00:00",
-      "reviewed_at": "2026-04-23T07:14:13.313340+00:00",
+      "saved_at": "2026-04-23T10:40:40.996173+00:00",
+      "reviewed_at": "2026-04-23T10:40:40.985994+00:00",
       "promoted_at": "2026-04-23T07:14:13.313340+00:00",
       "source_candidate_train_date": "2026-04-23T07:13:48.474549",
       "source_candidate_saved_at": "2026-04-23T07:13:48.483715+00:00",
       "previous_current_train_date": "2026-04-23T06:10:19.599088",
-      "reviewed_candidate_train_date": "2026-04-23T07:13:48.474549"
+      "reviewed_candidate_train_date": "2026-04-23T10:40:40.964263"
     }
   },
   "lifecycle_state": {
     "schema_version": "model_lifecycle_v2",
     "slot_state": "current",
-    "review_state": "promoted_current",
+    "review_state": "retained_current_after_candidate_review",
     "active_model": true,
     "retained_as_candidate": true,
     "retained_current": true,
-    "promoted_to_current": true,
+    "promoted_to_current": false,
     "candidate_created_at": "2026-04-23T07:13:48.474549",
-    "saved_at": "2026-04-23T07:14:13.317299+00:00",
-    "reviewed_at": "2026-04-23T07:14:13.313340+00:00",
+    "saved_at": "2026-04-23T10:40:40.996173+00:00",
+    "reviewed_at": "2026-04-23T10:40:40.985994+00:00",
     "promoted_at": "2026-04-23T07:14:13.313340+00:00",
     "source_candidate_train_date": "2026-04-23T07:13:48.474549",
     "source_candidate_saved_at": "2026-04-23T07:13:48.483715+00:00",
     "previous_current_train_date": "2026-04-23T06:10:19.599088",
-    "reviewed_candidate_train_date": "2026-04-23T07:13:48.474549"
+    "reviewed_candidate_train_date": "2026-04-23T10:40:40.964263"
   },
-  "saved_at": "2026-04-23T07:14:13.317299+00:00",
-  "review_state": "promoted_current",
+  "saved_at": "2026-04-23T10:40:40.996173+00:00",
+  "review_state": "retained_current_after_candidate_review",
   "active_model": true,
   "retained_current": true,
   "retained_as_candidate": true,
-  "promoted_to_current": true,
+  "promoted_to_current": false,
   "metadata_completeness": {
     "artifact_state_present": true,
     "lifecycle_state_present": true,
@@ -8694,63 +8694,61 @@
   "forced_promotion": true,
   "forced_reason_code": "candidate_failed_up_gate",
   "candidate_review_decision": {
-    "reviewed_at": "2026-04-23T07:14:13.313340+00:00",
+    "reviewed_at": "2026-04-23T10:40:40.985994+00:00",
     "decision": {
       "policy_name": "replace_current_when_up_gate_passes",
       "policy_version": "strict_next_candle_v3_long_only_if_down_fails",
-      "promotion_eligible": false,
-      "promotion_blocked": true,
+      "promotion_eligible": true,
+      "promotion_blocked": false,
       "final_action": "promote_candidate_replace_current",
-      "rollout_mode": "none",
-      "reason_code": "candidate_failed_up_gate",
-      "reason": "Candidate retained only; UP gate failed (wr).",
-      "retained_current": true,
+      "rollout_mode": "two_sided",
+      "reason_code": "promote_two_sided",
+      "reason": "Candidate is eligible for full two-sided rollout and should replace current.",
+      "retained_current": false,
       "candidate_retained": true,
-      "replace_stale_current": false,
+      "replace_stale_current": true,
       "live_side_enabled": {
-        "up": false,
+        "up": true,
         "down": true
       },
       "enabled_live_sides": [
+        "up",
         "down"
       ],
-      "disabled_live_sides": [
-        "up"
-      ],
+      "disabled_live_sides": [],
       "decision_origin": "forced_manual",
       "forced_promotion": true,
       "forced_reason_code": "candidate_failed_up_gate"
     },
     "source_slot": "candidate",
-    "review_state": "promoted_current",
-    "promoted_to_current": true,
-    "decision_origin": "forced_manual",
-    "forced_promotion": true,
+    "review_state": "retained_current_after_candidate_review",
+    "promoted_to_current": false,
+    "decision_origin": "policy_clean",
+    "forced_promotion": false,
     "policy_decision_snapshot": {
       "policy_name": "replace_current_when_up_gate_passes",
       "policy_version": "strict_next_candle_v3_long_only_if_down_fails",
-      "promotion_eligible": false,
-      "promotion_blocked": true,
-      "final_action": "retain_current_keep_candidate",
-      "rollout_mode": "none",
-      "reason_code": "candidate_failed_up_gate",
-      "reason": "Candidate retained only; UP gate failed (wr).",
-      "retained_current": true,
+      "promotion_eligible": true,
+      "promotion_blocked": false,
+      "final_action": "promote_candidate_replace_current",
+      "rollout_mode": "two_sided",
+      "reason_code": "promote_two_sided",
+      "reason": "Candidate is eligible for full two-sided rollout and should replace current.",
+      "retained_current": false,
       "candidate_retained": true,
-      "replace_stale_current": false,
+      "replace_stale_current": true,
       "live_side_enabled": {
-        "up": false,
+        "up": true,
         "down": true
       },
       "enabled_live_sides": [
+        "up",
         "down"
       ],
-      "disabled_live_sides": [
-        "up"
-      ]
+      "disabled_live_sides": []
     },
-    "operator_action": "force_promote_latest_candidate_replace_current",
-    "promoted_via": "manual_command",
+    "operator_action": "candidate_review_no_promotion",
+    "promoted_via": "trainer_candidate_evaluation",
     "forced_reason_code": "candidate_failed_up_gate"
   },
   "promotion_history": [
